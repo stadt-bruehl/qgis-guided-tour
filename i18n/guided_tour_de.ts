@@ -64,142 +64,147 @@
         <translation>&lt;b&gt;Ihre Aufgabe:&lt;/b&gt; {}</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="238"/>
+        <location filename="../helpers.py" line="272"/>
         <source>Load OpenStreetMap background</source>
         <translation>OpenStreetMap-Hintergrund laden</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="239"/>
+        <location filename="../helpers.py" line="273"/>
         <source>Create sample point layer</source>
         <translation>Beispiel-Punktlayer erzeugen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="240"/>
+        <location filename="../helpers.py" line="274"/>
         <source>Zoom to all layers</source>
         <translation>Auf alle Layer zoomen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="241"/>
+        <location filename="../helpers.py" line="275"/>
         <source>Open Data Source Manager</source>
         <translation>Datenquellenverwaltung öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="242"/>
+        <location filename="../helpers.py" line="276"/>
         <source>Open new print layout</source>
         <translation>Neues Drucklayout öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="243"/>
+        <location filename="../helpers.py" line="277"/>
         <source>Open buffer tool</source>
         <translation>Puffer-Werkzeug öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="244"/>
+        <location filename="../helpers.py" line="278"/>
         <source>Open filter dialog for the layer</source>
         <translation>Filter-Dialog für den Layer öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="245"/>
+        <location filename="../helpers.py" line="279"/>
         <source>Remove all filters</source>
         <translation>Alle Filter entfernen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="246"/>
+        <location filename="../helpers.py" line="280"/>
         <source>Open “Save Features As …”</source>
         <translation>„Objekte speichern als …“ öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="247"/>
+        <location filename="../helpers.py" line="281"/>
         <source>Create new GeoPackage layer</source>
         <translation>Neuen GeoPackage-Layer erstellen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="248"/>
+        <location filename="../helpers.py" line="282"/>
         <source>Create new shapefile layer</source>
         <translation>Neuen Shapefile-Layer erstellen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="249"/>
+        <location filename="../helpers.py" line="283"/>
         <source>Open Layer Styling panel</source>
         <translation>Layer-Stile-Panel öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="250"/>
+        <location filename="../helpers.py" line="284"/>
         <source>Enable labeling automatically</source>
         <translation>Beschriftung automatisch aktivieren</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="70"/>
+        <location filename="../helpers.py" line="83"/>
         <source>OpenStreetMap was loaded as the background map.</source>
         <translation>OpenStreetMap wurde als Hintergrundkarte geladen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="190"/>
+        <location filename="../helpers.py" line="224"/>
         <source>Please right-click the layer → Export → Save Features As … to open it.</source>
         <translation>Bitte mit Rechtsklick auf den Layer → Exportieren → Objekte speichern als … öffnen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="194"/>
+        <location filename="../helpers.py" line="228"/>
         <source>Please open it via Layer → Create Layer → New GeoPackage Layer.</source>
         <translation>Bitte über Layer → Layer erstellen → Neuer GeoPackage-Layer öffnen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="198"/>
+        <location filename="../helpers.py" line="232"/>
         <source>Please open it via Layer → Create Layer → New Shapefile Layer.</source>
         <translation>Bitte über Layer → Layer erstellen → Neuer Shapefile-Layer öffnen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="58"/>
+        <location filename="../helpers.py" line="71"/>
         <source>The OpenStreetMap map is already loaded.</source>
         <translation>Die OpenStreetMap-Karte ist bereits geladen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="63"/>
+        <location filename="../helpers.py" line="76"/>
         <source>OpenStreetMap could not be loaded – please check your internet connection or proxy.</source>
         <translation>OpenStreetMap konnte nicht geladen werden – bitte Internetverbindung oder Proxy prüfen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="88"/>
-        <source>A sample point layer with ten cities is now available.</source>
-        <translation>Ein Beispiel-Punktlayer mit zehn Städten steht jetzt bereit.</translation>
+        <location filename="../helpers.py" line="118"/>
+        <source>The existing sample layer belongs to a tour in another language – a new sample layer with matching field names was created.</source>
+        <translation>Der vorhandene Beispiel-Layer gehört zu einer Tour in einer anderen Sprache – es wurde ein neuer Beispiel-Layer mit passenden Feldnamen erzeugt.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="142"/>
+        <location filename="../helpers.py" line="176"/>
         <source>Please select a vector layer in the Layers panel first (or create the sample point layer).</source>
         <translation>Bitte zuerst im Layer-Panel einen Vektorlayer auswählen (oder den Beispiel-Punktlayer erzeugen).</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="183"/>
+        <location filename="../helpers.py" line="217"/>
         <source>No filter is currently set.</source>
         <translation>Aktuell ist kein Filter gesetzt.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="206"/>
+        <location filename="../helpers.py" line="240"/>
         <source>Please press F7 to open the Layer Styling panel.</source>
         <translation>Bitte F7 drücken, um das Layer-Stile-Panel zu öffnen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="221"/>
+        <location filename="../helpers.py" line="255"/>
         <source>The layer has no fields that could be labeled.</source>
         <translation>Der Layer hat keine Felder, die beschriftet werden könnten.</translation>
     </message>
     <message>
         <location filename="../helpers.py" line="122"/>
+        <source>A sample point layer with ten cities is now available.</source>
+        <translation>Ein Beispiel-Punktlayer mit zehn Städten steht jetzt bereit.</translation>
+    </message>
+    <message>
+        <location filename="../helpers.py" line="156"/>
         <source>The Processing plugin is not active (Plugins → Processing).</source>
         <translation>Das Processing-Plugin ist nicht aktiv (Erweiterungen → Processing).</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="234"/>
+        <location filename="../helpers.py" line="268"/>
         <source>Labeling enabled with field “{}”.</source>
         <translation>Beschriftung mit dem Feld „{}“ aktiviert.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="183"/>
+        <location filename="../helpers.py" line="217"/>
         <source>{} filter(s) removed.</source>
         <translation>{} Filter entfernt.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="261"/>
+        <location filename="../helpers.py" line="297"/>
         <source>Unknown helper action: {}</source>
         <translation>Unbekannte Hilfsaktion: {}</translation>
     </message>

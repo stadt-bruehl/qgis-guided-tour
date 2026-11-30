@@ -1,4 +1,4 @@
-# Guided Tour – QGIS plugin (0.0.2)
+# Guided Tour – QGIS plugin (0.0.3)
 
 Interactive introduction to the QGIS user interface as a dock widget. UI elements are
 highlighted directly in the QGIS window (spotlight with an orange frame) – also in dialogs
@@ -6,7 +6,7 @@ such as the Data Source Manager, the Processing dialog and the layout window. Sm
 are detected automatically, and all topics remain available as a reference after the tour
 (search + double-click on a topic/step).
 
-The tour content is currently available in German only (`content/tour_de.json`).
+The tour content is available in German (`content/tour_de.json`) and English (`content/tour_en.json`); the tour uses the same language as the user interface (see *Translations* below), with German as the fallback.
 
 ## Installation from a ZIP file
 
@@ -45,13 +45,18 @@ in the toolbar or *Help → Guided Tour through QGIS*.
 | `translate.py` | UI translation (loads `i18n/guided_tour_<lang>.qm` for the QGIS/system language) |
 | `progress.py` | Progress/options in the QGIS settings (`guided_tour/…`) |
 | `content/tour_de.json` | **All texts** (informal German “Du” form): 15 topics, 82 steps |
+| `content/tour_en.json` | The same tour in English (identical steps and tasks; targets differ only where they name sample-data fields) |
 
 ## Editing the content
 
-Texts, targets and tasks live exclusively in `content/tour_de.json` – no Python needs to be
+Texts, targets and tasks live exclusively in `content/tour_<language>.json` – no Python needs to be
 touched for new steps. For the format see the docstring in `content.py`, for possible
 target types see `targets.py`, for task types see `watchers.py`.
-Additional languages: put a `tour_en.json` next to it (selected via the QGIS language).
+Additional languages: put a `tour_<language>.json` next to it (selected via the QGIS language). Keep step IDs,
+targets and tasks identical across languages – **except** for texts that name fields or values of the sample
+layer (e.g. the `filter.felder` target matches the field `typ` in German and `type` in English). These names
+come from `_SAMPLE_TEXT` in `helpers.py`: add an entry for the new language there and use its field names in
+the tour texts and targets. Languages without an entry get the German sample data.
 
 ### Targets in dialogs and other windows
 
@@ -71,7 +76,7 @@ Further target types: `item` (entry in a list/tree by text), `button` (button by
 
 The UI language follows the QGIS language (*Settings → Options → General*) or the system
 language. English is the source language; German is included. Tour content has its own files
-(see above).
+(see above); it is chosen with the same language setting, so UI and tour always match.
 
 - Strings in code are wrapped in `tr("…")` (`translate.py`).
 - Translations live in `tools/translations/<lang>.json` (`{"English text": "translation"}`).

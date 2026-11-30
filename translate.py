@@ -20,7 +20,9 @@ def tr(text):
     return QCoreApplication.translate(CONTEXT, text)
 
 
-def _language():
+def language():
+    """Two-letter QGIS UI language: the QGIS override (Settings → Options → General) if set,
+    otherwise the system locale. Used for the UI strings *and* for choosing the tour file."""
     settings = QgsSettings()
     if settings.value("locale/overrideFlag", False, type=bool):
         name = settings.value("locale/userLocale", "")
@@ -33,7 +35,7 @@ def install(plugin_dir):
     """Load ``i18n/guided_tour_<lang>.qm`` if it exists (English needs no file)."""
     global _translator
     remove()
-    path = os.path.join(plugin_dir, "i18n", "guided_tour_{}.qm".format(_language()))
+    path = os.path.join(plugin_dir, "i18n", "guided_tour_{}.qm".format(language()))
     if not os.path.isfile(path):
         return
     translator = QTranslator()

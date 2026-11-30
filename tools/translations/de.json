@@ -72,5 +72,6 @@
  "Repeat tour": "Tour wiederholen",
  "Mark all steps of the tour “{}” as “open” again?": "Alle Schritte der Tour „{}“ wieder als „offen“ markieren?",
  "Complete tour · Step {} of {} · {}": "Gesamte Tour · Schritt {} von {} · {}",
- "{} · Step {} of {}": "{} · Schritt {} von {}"
+ "{} · Step {} of {}": "{} · Schritt {} von {}",
+ "The existing sample layer belongs to a tour in another language – a new sample layer with matching field names was created.": "Der vorhandene Beispiel-Layer gehört zu einer Tour in einer anderen Sprache – es wurde ein neuer Beispiel-Layer mit passenden Feldnamen erzeugt."
 }

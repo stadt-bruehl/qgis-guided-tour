@@ -53,9 +53,8 @@ import re
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from qgis.core import QgsSettings
-
 from .compat import WARNING, log
+from .translate import language
 
 logger = logging.getLogger(__name__)
 
@@ -89,9 +88,11 @@ class Topic:
 
 
 class TourContent:
-    def __init__(self, data, default_id="tour"):
+    def __init__(self, data, default_id="tour", language="de"):
         meta = data.get("tour", {}) or {}
         self.id = meta.get("id") or default_id
+        # language of the loaded file (e.g. "de", "en") – helpers use it for the sample data
+        self.language = language
         self.title = meta.get("title") or "QGIS basics"
         self.welcome_title = meta.get("welcome_title") or "Welcome to QGIS!"
         self.order = int(meta.get("order", 50))
@@ -133,11 +134,6 @@ class TourContent:
         return None
 
 
-def _language():
-    locale = QgsSettings().value("locale/userLocale", "de") or "de"
-    return str(locale)[:2].lower()
-
-
 def _norm(name):
     """'Layer-Verwaltung', 'layer_verwaltung', 'LayerVerwaltung' -> 'layerverwaltung'."""
     return re.sub(r"[\s_\-]+", "", str(name)).lower()
@@ -172,9 +168,13 @@ def _plugin_available(name):
 
 
 def load_tours(plugin_dir):
-    """All tours from content/ – per tour the file in the user language, else German."""
+    """All tours from content/ – per tour the file in the QGIS UI language, else German.
+
+    The language is the same one the UI strings use (see translate.language()). If the file
+    in that language cannot be loaded, the German file is tried before the tour is skipped.
+    """
     content_dir = os.path.join(plugin_dir, "content")
-    lang = _language()
+    lang = language()
     files = {}  # tour name -> {language: path}
     for name in sorted(os.listdir(content_dir)):
         m = re.match(r"^(.+)_([a-z]{2})\.json$", name)
@@ -182,14 +182,19 @@ def load_tours(plugin_dir):
             files.setdefault(m.group(1), {})[m.group(2)] = os.path.join(content_dir, name)
     tours = []
     for base, variants in files.items():
-        path = variants.get(lang) or variants.get("de")
-        if path is None:
-            continue
-        try:
-            with open(path, encoding="utf-8") as f:
-                tour = TourContent(json.load(f), default_id=base)
-        except (OSError, ValueError, KeyError) as e:
-            log("Tour {} could not be loaded: {}".format(path, e), WARNING)
+        tour = None
+        # user language first; if that file is missing or broken, fall back to German
+        for candidate in dict.fromkeys([lang, "de"]):
+            path = variants.get(candidate)
+            if path is None:
+                continue
+            try:
+                with open(path, encoding="utf-8") as f:
+                    tour = TourContent(json.load(f), default_id=base, language=candidate)
+                break
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                log("Tour {} could not be loaded: {}".format(path, e), WARNING)
+        if tour is None:
             continue
         if _plugin_available(tour.requires_plugin):
             tours.append(tour)
