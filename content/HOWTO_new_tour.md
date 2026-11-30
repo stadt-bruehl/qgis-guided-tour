@@ -13,8 +13,9 @@ File name: `<tourname>_<language>.json`
 
 Other file names (including this `.md` file) are ignored.
 
-Per tour the plugin loads the file in the QGIS user language. If that language does not
-exist, it falls back to `_de`. A tour without a `_de` file and without a file in the user
+Per tour the plugin loads the file in the QGIS user interface language (the QGIS language override
+in *Settings → Options → General*, otherwise the system language). If that file does not exist or
+cannot be loaded, it falls back to `_de`. A tour without a `_de` file and without a file in the user
 language is skipped. So always provide the `_de` file, or a file for every language you
 want to support.
 
@@ -161,7 +162,14 @@ the main window.
 `open_styling`, `enable_labels`
 
 Helpers whose ID starts with `open_` are hidden while a modal dialog is open.
-A new helper needs a function and an entry in the `HELPERS` dictionary in `helpers.py`.
+A new helper needs a function and an entry in the `HELPERS` dictionary in `helpers.py`. The function
+receives `iface`; if it also accepts a `language` keyword argument, it gets the language of the
+loaded tour file (e.g. `de`, `en`).
+
+`load_sample_points` creates the sample layer in the tour language: German tour → `Beispielstädte (Tour)`
+with the fields `name`, `einwohner`, `typ`; English tour → `Sample cities (Tour)` with `name`,
+`population`, `type`. Use these names in texts and targets of the matching language. For another
+language add an entry to `_SAMPLE_TEXT` in `helpers.py` (otherwise the German names are used).
 
 ## 6. Checklist
 

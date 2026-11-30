@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Helper actions a step can offer as a button (e.g. load sample data)."""
 
+import inspect
+
 from qgis.core import (
     QgsCoordinateTransform,
     QgsFeature,
@@ -18,19 +20,30 @@ from .translate import tr
 TAG = "guided_tour/helper"
 
 # Sample data: cities in North Rhine-Westphalia (rounded values, for practice only).
-# Field names, type values and the layer name stay German: the German tour content refers to them.
-SAMPLE_CITIES = [
-    ("Köln", 6.9603, 50.9375, 1084000, "Metropole"),
-    ("Düsseldorf", 6.7735, 51.2277, 620000, "Metropole"),
-    ("Dortmund", 7.4653, 51.5136, 590000, "Metropole"),
-    ("Essen", 7.0116, 51.4556, 580000, "Metropole"),
-    ("Duisburg", 6.7623, 51.4344, 500000, "Metropole"),
-    ("Bonn", 7.0982, 50.7374, 330000, "Großstadt"),
-    ("Münster", 7.6261, 51.9607, 320000, "Großstadt"),
-    ("Wuppertal", 7.1500, 51.2562, 355000, "Großstadt"),
-    ("Bielefeld", 8.5325, 52.0302, 335000, "Großstadt"),
-    ("Aachen", 6.0839, 50.7753, 250000, "Großstadt"),
+# Field names, type values and the layer name follow the tour language, because the tour
+# texts refer to them (German tour: name/einwohner/typ, English tour: name/population/type).
+# The language comes from the loaded tour (TourContent.language), not from the settings, so
+# the layer always matches the tour on screen.
+_SAMPLE_COORDS = [
+    # (German name, English name, lon, lat, population, is_metropolis)
+    ("Köln", "Cologne", 6.9603, 50.9375, 1084000, True),
+    ("Düsseldorf", "Düsseldorf", 6.7735, 51.2277, 620000, True),
+    ("Dortmund", "Dortmund", 7.4653, 51.5136, 590000, True),
+    ("Essen", "Essen", 7.0116, 51.4556, 580000, True),
+    ("Duisburg", "Duisburg", 6.7623, 51.4344, 500000, True),
+    ("Bonn", "Bonn", 7.0982, 50.7374, 330000, False),
+    ("Münster", "Münster", 7.6261, 51.9607, 320000, False),
+    ("Wuppertal", "Wuppertal", 7.1500, 51.2562, 355000, False),
+    ("Bielefeld", "Bielefeld", 8.5325, 52.0302, 335000, False),
+    ("Aachen", "Aachen", 6.0839, 50.7753, 250000, False),
 ]
+
+_SAMPLE_TEXT = {
+    "de": {"layer": "Beispielstädte (Tour)", "population": "einwohner", "type": "typ",
+           "big": "Metropole", "small": "Großstadt"},
+    "en": {"layer": "Sample cities (Tour)", "population": "population", "type": "type",
+           "big": "Metropolis", "small": "Large city"},
+}
 
 
 def _message(iface, text, level=INFO):
@@ -70,21 +83,42 @@ def load_osm(iface):
     _message(iface, tr("OpenStreetMap was loaded as the background map."), SUCCESS)
 
 
-def load_sample_points(iface):
+def _sample_fields(language):
+    t = _SAMPLE_TEXT[language]
+    return ["name", t["population"], t["type"]]
+
+
+def _create_sample_layer(language):
+    t = _SAMPLE_TEXT[language]
+    uri = "Point?crs=EPSG:4326&field=name:string(50)&field={}:integer&field={}:string(30)".format(
+        t["population"], t["type"])
+    layer = QgsVectorLayer(uri, t["layer"], "memory")
+    features = []
+    for name_de, name_en, x, y, population, big in _SAMPLE_COORDS:
+        f = QgsFeature(layer.fields())
+        f.setAttributes([name_en if language == "en" else name_de, population, t["big"] if big else t["small"]])
+        f.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(x, y)))
+        features.append(f)
+    layer.dataProvider().addFeatures(features)
+    layer.updateExtents()
+    layer.setCustomProperty(TAG, "sample")
+    QgsProject.instance().addMapLayer(layer)
+    return layer
+
+
+def load_sample_points(iface, language="de"):
+    """Sample layer whose names match the language of the loaded tour (``de`` or ``en``)."""
+    language = language if language in _SAMPLE_TEXT else "de"
     layer = _existing("sample")
-    if layer is None:
-        uri = "Point?crs=EPSG:4326&field=name:string(50)&field=einwohner:integer&field=typ:string(30)"
-        layer = QgsVectorLayer(uri, "Beispielstädte (Tour)", "memory")
-        features = []
-        for name, x, y, population, city_type in SAMPLE_CITIES:
-            f = QgsFeature(layer.fields())
-            f.setAttributes([name, population, city_type])
-            f.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(x, y)))
-            features.append(f)
-        layer.dataProvider().addFeatures(features)
-        layer.updateExtents()
-        layer.setCustomProperty(TAG, "sample")
-        QgsProject.instance().addMapLayer(layer)
+    if layer is not None and not all(n in layer.fields().names() for n in _sample_fields(language)):
+        # Left over from a tour in another language (e.g. saved in the project): keep the user's
+        # layer untouched, but stop treating it as the sample layer and create a matching one.
+        layer.removeCustomProperty(TAG)
+        layer = _create_sample_layer(language)
+        _message(iface, tr("The existing sample layer belongs to a tour in another language – "
+                           "a new sample layer with matching field names was created."), SUCCESS)
+    elif layer is None:
+        layer = _create_sample_layer(language)
         _message(iface, tr("A sample point layer with ten cities is now available."), SUCCESS)
     iface.setActiveLayer(layer)
     _zoom_to(iface, layer)
@@ -255,9 +289,15 @@ def label(name):
     return tr(HELPERS.get(name, (name, None))[0])
 
 
-def run(name, iface):
+def run(name, iface, language="de"):
+    """Run a helper. ``language`` is the language of the loaded tour; it is passed to helpers
+    that accept a ``language`` keyword argument (e.g. for the sample data)."""
     entry = HELPERS.get(name)
     if entry is None:
         _message(iface, tr("Unknown helper action: {}").format(name), WARNING)
         return
-    entry[1](iface)
+    func = entry[1]
+    if "language" in inspect.signature(func).parameters:
+        func(iface, language=language)
+    else:
+        func(iface)

@@ -1,0 +1,2336 @@
+{
+  "tour": {
+    "id": "qgis",
+    "title": "QGIS basics",
+    "welcome_title": "Welcome to QGIS!",
+    "order": 10
+  },
+  "welcome": "<p>This tour walks you step by step through the most important parts of QGIS. The relevant element is <b style='color:#c77c00'>highlighted in orange</b> directly in the interface – including in dialogs and in the layout window.</p><p>How it works:</p><ul><li><b>Complete tour</b> – all topics one after another (about 45–60 minutes). You can pause at any time and continue later.</li><li><b>Single topic</b> – double-click a topic or a step in the list above. This also lets you look something up at any time later.</li><li><b>Search</b> – enter a keyword at the top, e.g. <i>attribute table</i> or <i>zoom</i>.</li></ul><p>Some steps have a small <b>task</b>. As soon as you have done it, the tour notices automatically. You can also simply click <b>Next</b>.</p><p>Don't worry: the tour does not change any of your data. For practising, you can create a sample layer with one click.</p><p>Is the text too small or too large? Adjust it at the bottom with <b>A−</b> / <b>A+</b>.</p>",
+  "finished": "<p>You have completed the whole tour – congratulations!</p><p>All topics remain available in this panel. If you forget something later, just search for a keyword at the top or double-click a topic.</p><p>Further help:</p><ul><li><a href='https://docs.qgis.org/latest/en/docs/user_manual/'>QGIS User Manual</a></li><li><a href='https://docs.qgis.org/latest/en/docs/training_manual/'>QGIS Training Manual</a></li></ul>",
+  "topics": [
+    {
+      "id": "start",
+      "title": "Interface overview",
+      "description": "The areas of the QGIS main window",
+      "steps": [
+        {
+          "id": "start.willkommen",
+          "title": "The tour panel",
+          "text": "<p>Here, in this panel, you always see the explanation of the current step during the tour.</p><p>Use <b>Next</b> and <b>Back</b> to move through the steps. <b>Show</b> highlights the element again in case you lost sight of it.</p><p>You can grab the panel by its title bar and drag it elsewhere if it gets in the way. Set the text size at the bottom with <b>A−</b> / <b>A+</b>.</p>",
+          "targets": [
+            {
+              "type": "tour_dock"
+            }
+          ],
+          "keywords": [
+            "tour",
+            "help",
+            "panel",
+            "font",
+            "text size"
+          ]
+        },
+        {
+          "id": "start.menue",
+          "title": "The menu bar",
+          "text": "<p>At the very top is the <b>menu bar</b>. (Almost) every QGIS function can be reached from here:</p><ul><li><b>Project</b> – open, save, print projects</li><li><b>Edit</b> – digitize features, undo</li><li><b>View</b> – show/hide panels and toolbars</li><li><b>Layer</b> – add data, layer properties</li><li><b>Settings</b> – options, coordinate reference systems</li><li><b>Plugins</b> – manage plugins</li><li><b>Vector / Raster / Database / Web</b> – analysis tools</li><li><b>Processing</b> – the toolbox</li><li><b>Help</b> – manual and this tour</li></ul>",
+          "targets": [
+            {
+              "type": "menubar"
+            }
+          ],
+          "keywords": [
+            "menu"
+          ]
+        },
+        {
+          "id": "start.werkzeugleisten",
+          "title": "Toolbars",
+          "text": "<p>Below the menu bar are the <b>toolbars</b> with icons for frequently used functions. The <i>Project</i> toolbar is highlighted.</p><p>Hover over an icon and wait a moment – a <b>tooltip</b> tells you what the tool does.</p><p>With a <b>right-click on an empty spot</b> of the toolbars you can show and hide toolbars. They can also be moved by their left edge (dotted line).</p>",
+          "targets": [
+            {
+              "type": "toolbar",
+              "name": "mFileToolBar"
+            },
+            {
+              "type": "toolbar",
+              "name": "mMapNavToolBar"
+            }
+          ],
+          "keywords": [
+            "toolbar",
+            "toolbars",
+            "hidden",
+            "missing"
+          ]
+        },
+        {
+          "id": "start.karte",
+          "title": "The map canvas",
+          "text": "<p>The large area in the middle is the <b>map canvas</b>. All visible layers are drawn here.</p><p>As long as no data is loaded it stays empty – we will change that shortly.</p>",
+          "targets": [
+            {
+              "type": "canvas"
+            }
+          ],
+          "keywords": [
+            "map",
+            "canvas",
+            "map view"
+          ]
+        },
+        {
+          "id": "start.layer",
+          "title": "The Layers panel",
+          "text": "<p>The <b>Layers panel</b> lists all layers of the project. The order is the drawing order: what is at the top is drawn on top in the map.</p><p>More on this in the topic <i>Working with layers</i>.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "keywords": [
+            "layer",
+            "layers",
+            "legend",
+            "toc"
+          ]
+        },
+        {
+          "id": "start.browser",
+          "title": "The Browser panel",
+          "text": "<p>The <b>Browser</b> works like a file explorer made for geodata: drives, folders, databases, WMS/WFS services and background maps (<i>XYZ Tiles</i>).</p><p>You load a dataset with a <b>double-click</b> or by <b>dragging</b> it into the map. Folders you use often can be added to the <i>Favorites</i> with a right-click.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Browser"
+            },
+            {
+              "type": "dock",
+              "name": "Browser2"
+            }
+          ],
+          "keywords": [
+            "browser",
+            "explorer",
+            "files",
+            "favorites"
+          ]
+        },
+        {
+          "id": "start.statusleiste",
+          "title": "The status bar",
+          "text": "<p>At the very bottom, the <b>status bar</b> shows important information:</p><ul><li>the mouse <b>coordinate</b> on the map</li><li>the <b>scale</b> – you can also type it in directly</li><li><b>magnifier</b> and <b>rotation</b> of the map</li><li>the project's <b>coordinate reference system</b> (CRS), e.g. <i>EPSG:25832</i></li><li>the <b>Messages</b> button (speech bubble) for logs</li></ul>",
+          "targets": [
+            {
+              "type": "statusbar"
+            }
+          ],
+          "keywords": [
+            "status bar",
+            "coordinates",
+            "scale",
+            "status"
+          ]
+        },
+        {
+          "id": "start.suche",
+          "title": "The search bar (locator)",
+          "text": "<p>At the bottom left you find the <b>locator bar</b>. It finds almost everything: tools, layers, Processing algorithms, settings, features in layers and more.</p><p>Shortcut: <b>Ctrl + K</b>.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "name": "QgsLocatorWidget"
+            },
+            {
+              "type": "statusbar"
+            }
+          ],
+          "task": "Click into the locator bar and type e.g. <i>buffer</i>.",
+          "complete_on": {
+            "type": "text_entered",
+            "in_class": "QgsLocatorWidget",
+            "texts": [
+              "puffer",
+              "buffer"
+            ]
+          },
+          "keywords": [
+            "search",
+            "locator",
+            "find",
+            "ctrl+k"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projekt",
+      "title": "Creating and saving projects",
+      "description": "What a QGIS project is and how to save it",
+      "steps": [
+        {
+          "id": "projekt.was",
+          "title": "What is a project?",
+          "text": "<p>A <b>QGIS project</b> (<i>.qgz</i> file) stores <i>which</i> layers are loaded and <i>how</i> they are displayed – colors, labels, map extent, print layouts.</p><p><b>Important:</b> the data itself is <i>not</i> stored in the project. The project only refers to the files or databases. If you move the data, the project can no longer find it.</p>",
+          "targets": [
+            {
+              "type": "menu",
+              "name": "mProjectMenu",
+              "titles": [
+                "Projekt",
+                "Project"
+              ]
+            }
+          ],
+          "keywords": [
+            "project",
+            "qgz",
+            "qgs"
+          ]
+        },
+        {
+          "id": "projekt.neu",
+          "title": "New project",
+          "text": "<p>With this icon (or <b>Ctrl + N</b>) you start a new, empty project.</p><p>If the current project has unsaved changes, QGIS asks first.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionNewProject"
+            }
+          ],
+          "keywords": [
+            "new",
+            "new project",
+            "ctrl+n"
+          ]
+        },
+        {
+          "id": "projekt.speichern",
+          "title": "Save project",
+          "text": "<p>Save your project regularly with this icon or <b>Ctrl + S</b>. The first time, you choose a folder and file name.</p><p>Tip: put the project in the same folder as the data – then the references stay valid when you copy it.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionSaveProject"
+            }
+          ],
+          "task": "Save the current project (e.g. as <i>Practice.qgz</i>).",
+          "complete_on": {
+            "type": "project_saved"
+          },
+          "keywords": [
+            "save",
+            "ctrl+s",
+            "back up"
+          ]
+        },
+        {
+          "id": "projekt.kbs",
+          "title": "The project's coordinate reference system",
+          "text": "<p>Every project has a <b>coordinate reference system (CRS)</b>. QGIS automatically reprojects all layers “on the fly” into this system.</p><p>In Germany, <b>ETRS89 / UTM zone 32N (EPSG:25832)</b> is common. Clicking the highlighted button opens the setting.</p><p>The project automatically takes the CRS of the first layer you load.</p>",
+          "targets": [
+            {
+              "type": "object",
+              "name": "mOntheFlyProjectionStatusButton"
+            },
+            {
+              "type": "object",
+              "name": "mOnTheFlyProjectionStatusButton"
+            },
+            {
+              "type": "statusbar"
+            }
+          ],
+          "keywords": [
+            "crs",
+            "epsg",
+            "projection",
+            "coordinate system",
+            "25832"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daten",
+      "title": "Loading data",
+      "description": "Bring vector, raster and map services into the project",
+      "steps": [
+        {
+          "id": "daten.dsm",
+          "title": "Open the Data Source Manager",
+          "text": "<p>The <b>Data Source Manager</b> (<b>Ctrl + L</b>) bundles all ways of loading data: vector (Shapefile, GeoPackage …), raster (GeoTIFF …), text files (CSV with coordinates), databases (PostGIS) and services (WMS, WFS, XYZ).</p><p>It opens as its own window – the tour will show you the most important places in it.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionDataSourceManager"
+            }
+          ],
+          "task": "Open the Data Source Manager.",
+          "complete_on": {
+            "type": "window_opened",
+            "window": "QgsDataSourceManagerDialog"
+          },
+          "helpers": [
+            "open_dsm"
+          ],
+          "keywords": [
+            "load data",
+            "add",
+            "data source",
+            "data source manager",
+            "ctrl+l"
+          ]
+        },
+        {
+          "id": "daten.dsm_liste",
+          "title": "Choose the data type",
+          "text": "<p>In the <b>list on the left</b> you choose <i>what</i> you want to load. Each entry opens its own page on the right:</p><ul><li><b>Browser</b> – the same file explorer as in the main window</li><li><b>Vector</b> – Shapefile, GeoPackage, KML, DXF …</li><li><b>Raster</b> – GeoTIFF, JPEG2000, ECW …</li><li><b>Delimited Text</b> – CSV files with coordinate columns</li><li><b>PostgreSQL</b> etc. – databases</li><li><b>WMS/WMTS, WFS, XYZ</b> – map services from the web</li></ul>",
+          "targets": [
+            {
+              "type": "object",
+              "window": "QgsDataSourceManagerDialog",
+              "name": "mOptionsListWidget"
+            },
+            {
+              "type": "class",
+              "window": "QgsDataSourceManagerDialog",
+              "name": "QListWidget"
+            },
+            {
+              "type": "action",
+              "name": "actionDataSourceManager"
+            }
+          ],
+          "task": "On the left, select the <i>Vector</i> entry.",
+          "complete_on": {
+            "type": "item_selected",
+            "window": "QgsDataSourceManagerDialog",
+            "texts": [
+              "Vektor",
+              "Vector"
+            ]
+          },
+          "helpers": [
+            "open_dsm"
+          ],
+          "keywords": [
+            "vector",
+            "raster",
+            "csv",
+            "data type",
+            "list"
+          ]
+        },
+        {
+          "id": "daten.dsm_vektor",
+          "title": "Select a vector file",
+          "text": "<p>On the <b>Vector</b> page, leave <i>Source Type: File</i> as it is and click the <b>…</b> button next to the <b>Vector Dataset(s)</b> field – then pick your file.</p><p><b>Add</b> loads the layer. The window stays open so you can load more data right away.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "window": "QgsDataSourceManagerDialog",
+              "name": "QgsFileWidget"
+            },
+            {
+              "type": "item",
+              "window": "QgsDataSourceManagerDialog",
+              "texts": [
+                "Vektor",
+                "Vector"
+              ]
+            },
+            {
+              "type": "action",
+              "name": "actionDataSourceManager"
+            }
+          ],
+          "helpers": [
+            "open_dsm"
+          ],
+          "keywords": [
+            "vector file",
+            "shapefile",
+            "geopackage",
+            "gpkg",
+            "open file"
+          ]
+        },
+        {
+          "id": "daten.dsm_dienste",
+          "title": "Map services (WMS, WFS, XYZ)",
+          "text": "<p>Many authorities provide maps as <b>services</b>, e.g. aerial images or cadastral maps as <b>WMS</b>. On the <i>WMS/WMTS</i>, <i>WFS</i> or <i>XYZ</i> pages you create a <b>connection</b> once (<i>New</i> button, enter the service address).</p><p>Then click <b>Connect</b>, select the layer and add it.</p>",
+          "targets": [
+            {
+              "type": "item",
+              "window": "QgsDataSourceManagerDialog",
+              "texts": [
+                "WMS/WMTS",
+                "WMS"
+              ]
+            },
+            {
+              "type": "item",
+              "window": "QgsDataSourceManagerDialog",
+              "texts": [
+                "XYZ"
+              ]
+            },
+            {
+              "type": "action",
+              "name": "actionDataSourceManager"
+            }
+          ],
+          "helpers": [
+            "open_dsm"
+          ],
+          "keywords": [
+            "wms",
+            "wmts",
+            "wfs",
+            "service",
+            "aerial image",
+            "connection",
+            "geoportal"
+          ]
+        },
+        {
+          "id": "daten.dsm_schliessen",
+          "title": "Close the window",
+          "text": "<p>When you are done, close the Data Source Manager with <b>Close</b>. Layers you have already added of course stay in the project.</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsDataSourceManagerDialog",
+              "texts": [
+                "Schließen",
+                "Close"
+              ]
+            },
+            {
+              "type": "window",
+              "window": "QgsDataSourceManagerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionDataSourceManager"
+            }
+          ],
+          "task": "Close the Data Source Manager.",
+          "complete_on": {
+            "type": "window_closed",
+            "window": "QgsDataSourceManagerDialog"
+          },
+          "keywords": [
+            "close"
+          ]
+        },
+        {
+          "id": "daten.osm",
+          "title": "Load a background map",
+          "text": "<p>A background map helps with orientation. In the <b>Browser</b> you find the entry <b>OpenStreetMap</b> under <b>XYZ Tiles</b>: expand <i>XYZ Tiles</i> with the small arrow and double-click <i>OpenStreetMap</i>.</p><p>Alternatively, use the button below. (You need an internet connection for this.)</p>",
+          "targets": [
+            {
+              "type": "item",
+              "in_dock": "Browser",
+              "texts": [
+                "OpenStreetMap"
+              ]
+            },
+            {
+              "type": "item",
+              "in_dock": "Browser",
+              "texts": [
+                "XYZ Tiles"
+              ],
+              "depth": 1
+            },
+            {
+              "type": "dock",
+              "name": "Browser"
+            },
+            {
+              "type": "dock",
+              "name": "Browser2"
+            }
+          ],
+          "task": "Load the OpenStreetMap map via the Browser or the button.",
+          "complete_on": {
+            "type": "layer_added"
+          },
+          "helpers": [
+            "load_osm"
+          ],
+          "keywords": [
+            "osm",
+            "openstreetmap",
+            "background",
+            "xyz",
+            "basemap"
+          ]
+        },
+        {
+          "id": "daten.beispiel",
+          "title": "Sample data for the exercises",
+          "text": "<p>For the following topics we need a vector layer with attributes. With the button below, the tour creates a small <b>temporary point layer</b> with ten cities in North Rhine-Westphalia (NRW).</p><p>Temporary layers (recognizable by the chip icon in the Layers panel) exist only in memory and are lost when you close QGIS – ideal for practising.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Create the sample point layer.",
+          "complete_on": {
+            "type": "layer_added"
+          },
+          "helpers": [
+            "load_sample_points"
+          ],
+          "keywords": [
+            "sample",
+            "exercise",
+            "temporary",
+            "memory",
+            "scratch"
+          ]
+        },
+        {
+          "id": "daten.dragdrop",
+          "title": "Files by drag & drop",
+          "text": "<p>The fastest way: drag a file (e.g. <i>.gpkg</i>, <i>.shp</i>, <i>.tif</i>, <i>.csv</i>, <i>.kml</i>) straight from your file manager <b>into the map canvas</b>. QGIS recognizes the format by itself.</p><p>For shapefiles it is enough to drag the <i>.shp</i> file – but the associated files (.dbf, .shx, .prj) must be in the same folder.</p>",
+          "targets": [
+            {
+              "type": "canvas"
+            }
+          ],
+          "keywords": [
+            "drag",
+            "drop",
+            "file manager",
+            "explorer",
+            "shapefile"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer",
+      "title": "Working with layers",
+      "description": "Visibility, order, active layer, properties",
+      "steps": [
+        {
+          "id": "layer.sichtbarkeit",
+          "title": "Show and hide layers",
+          "text": "<p>The <b>checkbox</b> in front of a layer makes it visible or invisible in the map. The layer stays in the project.</p><p>With <b>Ctrl + click</b> on a checkbox you toggle all layers at once.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Hide a layer and show it again.",
+          "complete_on": {
+            "type": "visibility_changed"
+          },
+          "helpers": [
+            "load_sample_points"
+          ],
+          "keywords": [
+            "visible",
+            "checkbox",
+            "hide",
+            "show"
+          ]
+        },
+        {
+          "id": "layer.reihenfolge",
+          "title": "Order and groups",
+          "text": "<p>Drag layers up or down with the mouse to change the <b>drawing order</b>. Background maps go at the bottom, points at the top.</p><p>With the <i>Add Group</i> icon (or right-click → <i>Group Selected</i>) you combine layers into <b>groups</b>.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "keywords": [
+            "order",
+            "group",
+            "sort",
+            "top",
+            "bottom"
+          ]
+        },
+        {
+          "id": "layer.aktiv",
+          "title": "The active layer",
+          "text": "<p>The <b>selected</b> (highlighted blue) layer is the <b>active layer</b>. Many tools – Identify, Select, Edit, Attribute Table – always act on the active layer.</p><p>If a tool “does nothing”, the wrong layer is often active.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "In the Layers panel, click another layer.",
+          "complete_on": {
+            "type": "current_layer_changed"
+          },
+          "keywords": [
+            "active",
+            "selected",
+            "current"
+          ]
+        },
+        {
+          "id": "layer.eigenschaften",
+          "title": "Context menu and properties",
+          "text": "<p>A <b>right-click</b> on a layer opens the context menu, including:</p><ul><li><i>Zoom to Layer(s)</i></li><li><i>Open Attribute Table</i></li><li><i>Export → Save Features As …</i> (e.g. to save a temporary layer permanently)</li><li><i>Remove Layer…</i></li><li><i>Properties …</i></li></ul><p>A <b>double-click</b> on the layer directly opens the <b>layer properties</b> with symbology, labels, source, fields and more.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "keywords": [
+            "context menu",
+            "right-click",
+            "properties",
+            "export",
+            "save as",
+            "remove"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "title": "Navigating the map",
+      "description": "Pan, zoom, scale",
+      "steps": [
+        {
+          "id": "navigation.pan",
+          "title": "Pan the map",
+          "text": "<p>With the <b>Pan tool</b> you move the map by dragging it with the left mouse button held down.</p><p>Tip: with <i>any</i> tool you can pan the map by holding the <b>space bar</b> or by dragging with the <b>mouse wheel pressed</b>.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionPan"
+            }
+          ],
+          "task": "Activate the Pan tool and move the map.",
+          "complete_on": {
+            "type": "map_tool",
+            "action": "actionPan"
+          },
+          "helpers": [
+            "load_sample_points"
+          ],
+          "keywords": [
+            "pan",
+            "move",
+            "hand",
+            "space bar"
+          ]
+        },
+        {
+          "id": "navigation.zoom",
+          "title": "Zoom",
+          "text": "<p>The fastest way to zoom is the <b>mouse wheel</b> – it zooms towards the mouse position.</p><p>With the magnifier tools you can also <b>drag a rectangle</b> to zoom to.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionZoomIn"
+            }
+          ],
+          "task": "Zoom into the map with the mouse wheel.",
+          "complete_on": {
+            "type": "extent_changed"
+          },
+          "keywords": [
+            "zoom",
+            "mouse wheel",
+            "magnifier",
+            "enlarge"
+          ]
+        },
+        {
+          "id": "navigation.voll",
+          "title": "Full extent",
+          "text": "<p>Feeling “lost”? This tool (<b>Ctrl + Shift + F</b>) zooms so that all layers are visible.</p><p>To zoom to a single layer, right-click it in the Layers panel → <i>Zoom to Layer(s)</i>.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionZoomFullExtent"
+            }
+          ],
+          "task": "Click “Zoom Full”.",
+          "complete_on": {
+            "type": "action_triggered",
+            "action": "actionZoomFullExtent"
+          },
+          "keywords": [
+            "zoom full",
+            "full extent",
+            "everything",
+            "lost"
+          ]
+        },
+        {
+          "id": "navigation.massstab",
+          "title": "Enter a scale",
+          "text": "<p>The status bar shows the current <b>scale</b>. You can also type it in directly, e.g. <i>1:25000</i>, and confirm with Enter – or choose one from the list.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "name": "QgsStatusBarScaleWidget"
+            },
+            {
+              "type": "statusbar"
+            }
+          ],
+          "task": "Set a different scale.",
+          "complete_on": {
+            "type": "extent_changed"
+          },
+          "keywords": [
+            "scale",
+            "1:"
+          ]
+        },
+        {
+          "id": "navigation.lesezeichen",
+          "title": "Previous view and bookmarks",
+          "text": "<p>As in a web browser there are <b>Back</b> and <b>Forward</b> for map views (<i>Map Navigation</i> toolbar).</p><p>Views you need often can be saved as <b>spatial bookmarks</b> (<b>Ctrl + B</b>).</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionZoomLast"
+            },
+            {
+              "type": "toolbar",
+              "name": "mMapNavToolBar"
+            }
+          ],
+          "keywords": [
+            "bookmark",
+            "bookmarks",
+            "back",
+            "previous view",
+            "zoom last"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abfragen",
+      "title": "Querying information",
+      "description": "Identify features, attribute table, selection, measuring",
+      "steps": [
+        {
+          "id": "abfragen.identify",
+          "title": "Identify features",
+          "text": "<p>With the <b>Identify Features</b> tool (<b>Ctrl + Shift + I</b>) you click a feature in the map and see its <b>attributes</b> on the right.</p><p>At the top of the results panel you can choose whether only the active layer or all layers are queried.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionIdentify"
+            }
+          ],
+          "task": "Activate the Identify tool and click a city.",
+          "complete_on": {
+            "type": "map_tool",
+            "action": "actionIdentify"
+          },
+          "helpers": [
+            "load_sample_points"
+          ],
+          "keywords": [
+            "identify",
+            "info",
+            "attributes",
+            "click",
+            "query"
+          ]
+        },
+        {
+          "id": "abfragen.tabelle",
+          "title": "The attribute table",
+          "text": "<p>The <b>attribute table</b> (<b>F6</b>) shows all features of the active layer as a table. Click a column header to sort.</p><p>At the bottom left you can filter, e.g. show only <i>selected</i> features. The magnifier icon zooms to the selected rows.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionOpenTable"
+            }
+          ],
+          "task": "Open the attribute table of the sample layer.",
+          "complete_on": {
+            "type": "action_triggered",
+            "action": "actionOpenTable"
+          },
+          "helpers": [
+            "load_sample_points"
+          ],
+          "keywords": [
+            "attribute table",
+            "table",
+            "f6",
+            "sort",
+            "filter"
+          ]
+        },
+        {
+          "id": "abfragen.auswahl",
+          "title": "Select features",
+          "text": "<p>Selected features are drawn in yellow. Many tools (Export, Processing) can be restricted to the selection.</p><ul><li>Click or drag a rectangle = new selection</li><li><b>Shift</b> = add to selection</li><li><b>Ctrl</b> = remove from selection</li></ul><p>The small arrow on the icon offers more selection shapes (polygon, freehand, radius), and next to it is <i>Select by Expression</i>.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionSelect"
+            },
+            {
+              "type": "action",
+              "name": "actionSelectRectangle"
+            }
+          ],
+          "task": "Select a few cities in the map.",
+          "complete_on": {
+            "type": "selection_changed"
+          },
+          "helpers": [
+            "load_sample_points"
+          ],
+          "keywords": [
+            "selection",
+            "select",
+            "yellow",
+            "highlight"
+          ]
+        },
+        {
+          "id": "abfragen.messen",
+          "title": "Measure distances and areas",
+          "text": "<p>With the <b>ruler</b> (<b>Ctrl + Shift + M</b>) you measure distances: click points, a right-click ends the measurement. The arrow on the icon also offers area and angle measurement.</p><p>By default, measurements are <b>ellipsoidal</b>, so they are correct in meters even in non-metric systems.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionMeasure"
+            }
+          ],
+          "task": "Measure the distance between two cities.",
+          "complete_on": {
+            "type": "map_tool",
+            "action": "actionMeasure"
+          },
+          "keywords": [
+            "measure",
+            "ruler",
+            "distance",
+            "area"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "title": "Filtering layers",
+      "description": "Show only certain features of a layer – using a filter/query",
+      "steps": [
+        {
+          "id": "filter.was",
+          "title": "Filter or selection?",
+          "text": "<p>A <b>filter</b> hides all features that do not meet a condition – in the map, in the attribute table <i>and</i> for all analyses. To QGIS the layer then looks as if only these features existed.</p><p>A <b>selection</b> (yellow), on the other hand, only highlights features; all others remain.</p><p>The filter is saved with the project. The data itself stays unchanged – the filter can be removed again at any time.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "helpers": [
+            "load_sample_points"
+          ],
+          "keywords": [
+            "filter",
+            "query",
+            "subset",
+            "selection",
+            "difference",
+            "hide"
+          ]
+        },
+        {
+          "id": "filter.oeffnen",
+          "title": "Open the filter dialog",
+          "text": "<p>Right-click the layer in the Layers panel → <b>Filter …</b> (or <b>Ctrl + F</b> when the layer is selected).</p><p>Alternatively: double-click the layer → <i>Source</i> → <i>Query Builder</i>.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Open the filter dialog for the sample cities.",
+          "complete_on": {
+            "type": "window_opened",
+            "window": "QgsQueryBuilder"
+          },
+          "helpers": [
+            "load_sample_points",
+            "open_filter"
+          ],
+          "keywords": [
+            "open filter",
+            "query builder",
+            "ctrl+f"
+          ]
+        },
+        {
+          "id": "filter.felder",
+          "title": "Fields",
+          "text": "<p>On the left are all <b>fields</b> (columns) of the layer. A <b>double-click</b> on a field writes its name into the expression below – in quotes, e.g. <code>\"type\"</code>.</p>",
+          "targets": [
+            {
+              "type": "object",
+              "window": "QgsQueryBuilder",
+              "name": "lstFields"
+            },
+            {
+              "type": "item",
+              "window": "QgsQueryBuilder",
+              "texts": [
+                "type",
+                "name"
+              ]
+            },
+            {
+              "type": "window",
+              "window": "QgsQueryBuilder"
+            },
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "helpers": [
+            "open_filter"
+          ],
+          "keywords": [
+            "fields",
+            "columns",
+            "field name"
+          ]
+        },
+        {
+          "id": "filter.werte",
+          "title": "Values and operators",
+          "text": "<p>Select a field on the left and click <b>All</b> on the right – then you see all values that occur in this field (<b>Sample</b> shows only the first 25). A double-click inserts the value into the expression.</p><p>The buttons in the middle insert <b>operators</b>: <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>LIKE</code> (text pattern with <code>%</code>), <code>IN</code>, <code>AND</code>, <code>OR</code>, <code>NOT</code>.</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsQueryBuilder",
+              "texts": [
+                "Alle",
+                "All"
+              ]
+            },
+            {
+              "type": "object",
+              "window": "QgsQueryBuilder",
+              "name": "lstValues"
+            },
+            {
+              "type": "window",
+              "window": "QgsQueryBuilder"
+            },
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "helpers": [
+            "open_filter"
+          ],
+          "keywords": [
+            "values",
+            "operators",
+            "like",
+            "and",
+            "or",
+            "in"
+          ]
+        },
+        {
+          "id": "filter.ausdruck",
+          "title": "Write the filter expression",
+          "text": "<p>At the bottom is the actual <b>filter expression</b>. Examples for the sample cities:</p><ul><li><code>\"type\" = 'Metropolis'</code></li><li><code>\"population\" &gt; 500000</code></li><li><code>\"name\" LIKE 'D%'</code> – everything starting with D</li><li><code>\"name\" IN ('Cologne', 'Bonn')</code></li></ul><p>Field names go in <b>double</b> quotes, text in <b>single</b> quotes. <b>Test</b> shows how many features remain, <b>OK</b> applies the filter.</p>",
+          "targets": [
+            {
+              "type": "object",
+              "window": "QgsQueryBuilder",
+              "name": "mTxtSql"
+            },
+            {
+              "type": "class",
+              "window": "QgsQueryBuilder",
+              "name": "QgsCodeEditor"
+            },
+            {
+              "type": "class",
+              "window": "QgsQueryBuilder",
+              "name": "QTextEdit"
+            },
+            {
+              "type": "class",
+              "window": "QgsQueryBuilder",
+              "name": "QPlainTextEdit"
+            },
+            {
+              "type": "window",
+              "window": "QgsQueryBuilder"
+            },
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Filter the sample cities so that only the metropolises remain, and click OK.",
+          "complete_on": {
+            "type": "layer_filtered"
+          },
+          "helpers": [
+            "open_filter"
+          ],
+          "keywords": [
+            "expression",
+            "sql",
+            "where",
+            "condition",
+            "test"
+          ]
+        },
+        {
+          "id": "filter.erkennen",
+          "title": "Recognize filtered layers and remove the filter",
+          "text": "<p>A filtered layer has a <b>funnel icon</b> in the Layers panel. Clicking it reopens the filter. Right-click → <i>Show Feature Count</i> tells you how many features are currently visible.</p><p>To remove the filter, open it, click <b>Clear</b> and then <b>OK</b>.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Remove the filter again.",
+          "complete_on": {
+            "type": "layer_filtered",
+            "state": false
+          },
+          "helpers": [
+            "open_filter",
+            "clear_filters"
+          ],
+          "keywords": [
+            "funnel",
+            "remove filter",
+            "clear filter",
+            "feature count"
+          ]
+        },
+        {
+          "id": "filter.tabelle",
+          "title": "Filter in the attribute table",
+          "text": "<p>The <b>attribute table</b> can filter too – bottom left: <i>Show All Features</i> → e.g. <i>Show Selected Features</i> or <i>Advanced Filter (Expression)</i>.</p><p>Important: this affects <b>only the table view</b>. The map and analyses still see all features. To select features by expression, use <b>Select Features Using an Expression</b> (icon with ε).</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionOpenTable"
+            }
+          ],
+          "keywords": [
+            "attribute table filter",
+            "advanced filter",
+            "select by expression"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darstellung",
+      "title": "Appearance (symbology)",
+      "description": "Symbology with the Layer Styling panel",
+      "steps": [
+        {
+          "id": "darstellung.bedienfeld",
+          "title": "The Layer Styling panel",
+          "text": "<p>The <b>Layer Styling panel</b> (<b>F7</b>) changes the appearance of the active layer <i>live</i> – without a dialog, with an instant preview.</p><p>Open it with <b>F7</b> or via the brush icon at the top of the Layers panel.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "LayerStyling",
+              "ensure_visible": false
+            },
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Open the Layer Styling panel (F7).",
+          "complete_on": {
+            "type": "dock_shown",
+            "name": "LayerStyling"
+          },
+          "helpers": [
+            "load_sample_points"
+          ],
+          "keywords": [
+            "style",
+            "symbology",
+            "color",
+            "styling",
+            "f7"
+          ]
+        },
+        {
+          "id": "darstellung.kategorisiert",
+          "title": "Color by attribute",
+          "text": "<p>At the top of the panel you choose the kind of rendering:</p><ul><li><b>Single Symbol</b> – all features the same</li><li><b>Categorized</b> – one color per value (e.g. the field <i>type</i>)</li><li><b>Graduated</b> – color ramp/sizes by numeric values (e.g. <i>population</i>)</li><li><b>Rule-based</b> – your own rules with expressions</li></ul><p>Try <i>Categorized</i> with the field <i>type</i> and click <b>Classify</b>.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "LayerStyling"
+            }
+          ],
+          "keywords": [
+            "categorized",
+            "graduated",
+            "classify",
+            "rule-based",
+            "color ramp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beschriftung",
+      "title": "Labels",
+      "description": "Label features with text from the attribute table",
+      "steps": [
+        {
+          "id": "beschriftung.oeffnen",
+          "title": "The “Labels” tab",
+          "text": "<p>You configure labels in the <b>Layer Styling panel</b> (<b>F7</b>). On its left edge there are several tabs with icons – the <b>Labels</b> tab has the <b>abc</b> icon.</p><p>You can find the same in the layer properties (double-click the layer) under <i>Labels</i>.</p>",
+          "targets": [
+            {
+              "type": "item",
+              "in_dock": "LayerStyling",
+              "texts": [
+                "Beschriftungen",
+                "Labels"
+              ],
+              "ensure_visible": false
+            },
+            {
+              "type": "dock",
+              "name": "LayerStyling",
+              "ensure_visible": false
+            },
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Open the Layer Styling panel (F7) and switch to the “Labels” tab.",
+          "complete_on": {
+            "type": "dock_shown",
+            "name": "LayerStyling"
+          },
+          "helpers": [
+            "load_sample_points",
+            "open_styling"
+          ],
+          "keywords": [
+            "label",
+            "labels",
+            "abc",
+            "tab",
+            "f7"
+          ]
+        },
+        {
+          "id": "beschriftung.einschalten",
+          "title": "Turn on labels",
+          "text": "<p>At the top of the tab, <i>No Labels</i> is selected at first. Switch to <b>Single Labels</b> and choose the field whose content should be shown under <b>Value</b> – for the sample cities, <i>name</i>.</p><p>The map shows the labels immediately.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "in_dock": "LayerStyling",
+              "name": "QComboBox",
+              "texts": [
+                "Keine Beschriftungen",
+                "Einzelne Beschriftungen",
+                "No Labels",
+                "Single Labels"
+              ]
+            },
+            {
+              "type": "dock",
+              "name": "LayerStyling"
+            }
+          ],
+          "task": "Turn on labels for the sample cities using the field <i>name</i>.",
+          "complete_on": {
+            "type": "labels_enabled"
+          },
+          "helpers": [
+            "open_styling",
+            "enable_labels"
+          ],
+          "keywords": [
+            "single labels",
+            "turn on",
+            "field",
+            "value"
+          ]
+        },
+        {
+          "id": "beschriftung.text",
+          "title": "Text and font",
+          "text": "<p>Instead of a single field you can also use an <b>expression</b> via the <b>ε button</b> next to <i>Value</i>, e.g.:</p><ul><li><code>\"name\" || ' (' || format_number(\"population\", 0) || ')'</code></li><li><code>upper(\"name\")</code></li></ul><p>In the <b>Text</b> sub-tab you set <b>font</b>, <b>size</b>, <b>color</b> and style.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "in_dock": "LayerStyling",
+              "name": "QgsFieldExpressionWidget"
+            },
+            {
+              "type": "dock",
+              "name": "LayerStyling"
+            }
+          ],
+          "keywords": [
+            "font",
+            "font size",
+            "color",
+            "expression",
+            "text"
+          ]
+        },
+        {
+          "id": "beschriftung.puffer",
+          "title": "Buffer and placement",
+          "text": "<p>Below that there are more sub-tabs. The most important ones:</p><ul><li><b>Buffer</b> – a light outline around the text (e.g. 1&nbsp;mm white). Makes labels easy to read on aerial images and background maps.</li><li><b>Background</b> – a box or shape behind the text</li><li><b>Placement</b> – for points e.g. <i>Around Point</i> or with an offset; for lines along the line; for polygons inside/horizontal</li><li><b>Rendering</b> – show only at certain scales, allow overlaps</li></ul>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "LayerStyling"
+            }
+          ],
+          "keywords": [
+            "buffer",
+            "halo",
+            "background",
+            "placement",
+            "scale",
+            "overlap"
+          ]
+        },
+        {
+          "id": "beschriftung.regeln",
+          "title": "Rule-based labeling",
+          "text": "<p>If different features should be labeled differently – e.g. metropolises large and bold, other cities smaller – choose <b>Rule-based Labeling</b> at the top.</p><p>With <b>+</b> you add rules, each with its own filter (e.g. <code>\"type\" = 'Metropolis'</code>), its own style and optionally its own scale range.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "LayerStyling"
+            }
+          ],
+          "keywords": [
+            "rule-based",
+            "rules",
+            "different",
+            "scale range"
+          ]
+        },
+        {
+          "id": "beschriftung.werkzeuge",
+          "title": "Move labels by hand",
+          "text": "<p>The <b>Label</b> toolbar contains tools to <b>move</b>, <b>rotate</b>, <b>hide</b> or individually change single labels by hand – handy when automatic placement does not fit.</p><p>QGIS stores these changes in the project's <i>auxiliary storage</i>; your data stays unchanged.</p>",
+          "targets": [
+            {
+              "type": "toolbar",
+              "name": "mLabelToolBar"
+            },
+            {
+              "type": "dock",
+              "name": "LayerStyling"
+            }
+          ],
+          "keywords": [
+            "move",
+            "rotate",
+            "label tool",
+            "auxiliary storage",
+            "auxiliary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eigene_layer",
+      "title": "Creating your own layers (GeoPackage & Shapefile)",
+      "description": "Create new, empty layers to capture your own data",
+      "steps": [
+        {
+          "id": "eigene.format",
+          "title": "GeoPackage or Shapefile?",
+          "text": "<p>Before you capture data yourself you need an empty layer. The two most important formats:</p><ul><li><b>GeoPackage (.gpkg)</b> – <i>one</i> file that can contain many layers (also tables and styles), long field names, no size limit. <b>The recommended default format of QGIS.</b></li><li><b>Shapefile (.shp)</b> – very common and readable by almost any software, but: several files per layer (.shp, .dbf, .shx, .prj …), field names of at most 10 characters, max. 2&nbsp;GB, only one geometry type.</li></ul><p>Rule of thumb: GeoPackage for your own work, Shapefile if someone explicitly asks for it.</p>",
+          "targets": [
+            {
+              "type": "menu",
+              "name": "mLayerMenu",
+              "titles": [
+                "Layer"
+              ]
+            }
+          ],
+          "keywords": [
+            "geopackage",
+            "shapefile",
+            "format",
+            "gpkg",
+            "shp",
+            "difference"
+          ]
+        },
+        {
+          "id": "eigene.gpkg_oeffnen",
+          "title": "Create a new GeoPackage layer",
+          "text": "<p><i>Layer → Create Layer → <b>New GeoPackage Layer …</b></i> (<b>Ctrl + Shift + N</b>). The same icon is also in the <i>Data Source Manager</i> toolbar (button with the small star).</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionNewGeoPackageLayer"
+            },
+            {
+              "type": "menu",
+              "name": "mLayerMenu",
+              "titles": [
+                "Layer"
+              ]
+            }
+          ],
+          "task": "Open the “New GeoPackage Layer” dialog.",
+          "complete_on": {
+            "type": "window_opened",
+            "window": "QgsNewGeoPackageLayerDialog"
+          },
+          "helpers": [
+            "open_new_gpkg"
+          ],
+          "keywords": [
+            "new layer",
+            "create layer",
+            "create geopackage",
+            "ctrl+shift+n"
+          ]
+        },
+        {
+          "id": "eigene.gpkg_datei",
+          "title": "File and table name",
+          "text": "<p>Under <b>Database</b> use <b>…</b> to choose the GeoPackage file – a new or an existing one. In an existing file the new layer is simply added.</p><p>The <b>Table name</b> is the name of the layer inside the file, e.g. <i>trees</i>.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "window": "QgsNewGeoPackageLayerDialog",
+              "name": "QgsFileWidget"
+            },
+            {
+              "type": "window",
+              "window": "QgsNewGeoPackageLayerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionNewGeoPackageLayer"
+            },
+            {
+              "type": "menu",
+              "name": "mLayerMenu",
+              "titles": [
+                "Layer"
+              ]
+            }
+          ],
+          "helpers": [
+            "open_new_gpkg"
+          ],
+          "keywords": [
+            "database",
+            "file",
+            "table name"
+          ]
+        },
+        {
+          "id": "eigene.gpkg_geometrie",
+          "title": "Geometry type and CRS",
+          "text": "<p>With <b>Geometry type</b> you decide what you want to draw: <i>Point</i>, <i>Line</i> or <i>Polygon</i> (or <i>No Geometry</i> for a plain table). You usually don't need Z and M values.</p><p>Below that you choose the <b>coordinate reference system</b> – for data in NRW usually <b>EPSG:25832</b>. Reprojecting later is possible but unnecessary work.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "window": "QgsNewGeoPackageLayerDialog",
+              "name": "QgsProjectionSelectionWidget"
+            },
+            {
+              "type": "window",
+              "window": "QgsNewGeoPackageLayerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionNewGeoPackageLayer"
+            },
+            {
+              "type": "menu",
+              "name": "mLayerMenu",
+              "titles": [
+                "Layer"
+              ]
+            }
+          ],
+          "helpers": [
+            "open_new_gpkg"
+          ],
+          "keywords": [
+            "geometry type",
+            "point",
+            "line",
+            "polygon",
+            "crs",
+            "epsg"
+          ]
+        },
+        {
+          "id": "eigene.gpkg_felder",
+          "title": "Create fields",
+          "text": "<p>Under <b>New Field</b> you create the columns of your attribute table: enter a <b>Name</b>, choose a <b>Type</b> (text, whole number, decimal number, date, boolean …), for text optionally the maximum length – then <b>Add to Fields List</b>.</p><p>QGIS creates the field <i>fid</i> (unique number) automatically. You can also add fields later in the layer properties.</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsNewGeoPackageLayerDialog",
+              "texts": [
+                "Zur Feldliste hinzufügen",
+                "Add to Fields List"
+              ]
+            },
+            {
+              "type": "window",
+              "window": "QgsNewGeoPackageLayerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionNewGeoPackageLayer"
+            },
+            {
+              "type": "menu",
+              "name": "mLayerMenu",
+              "titles": [
+                "Layer"
+              ]
+            }
+          ],
+          "helpers": [
+            "open_new_gpkg"
+          ],
+          "keywords": [
+            "fields",
+            "attributes",
+            "columns",
+            "field type",
+            "text",
+            "integer"
+          ]
+        },
+        {
+          "id": "eigene.gpkg_fertig",
+          "title": "Create the layer",
+          "text": "<p>With <b>OK</b> QGIS creates the file or table and adds the new, still empty layer to the project.</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsNewGeoPackageLayerDialog",
+              "texts": [
+                "OK"
+              ]
+            },
+            {
+              "type": "window",
+              "window": "QgsNewGeoPackageLayerDialog"
+            },
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Create a GeoPackage layer and confirm with OK.",
+          "complete_on": {
+            "type": "layer_added"
+          },
+          "helpers": [
+            "open_new_gpkg"
+          ],
+          "keywords": [
+            "ok",
+            "create"
+          ]
+        },
+        {
+          "id": "eigene.shp",
+          "title": "Create a new Shapefile layer",
+          "text": "<p>For a shapefile: <i>Layer → Create Layer → <b>New Shapefile Layer …</b></i>. The dialog is laid out similarly:</p><ul><li>Choose the <b>File name</b> via <b>…</b></li><li><b>File encoding</b>: <i>UTF-8</i>, so that special characters are saved correctly</li><li><b>Geometry type</b> and <b>CRS</b> as with GeoPackage</li><li><b>Fields</b>: names at most <b>10 characters</b> long!</li></ul>",
+          "targets": [
+            {
+              "type": "class",
+              "window": "QgsNewVectorLayerDialog",
+              "name": "QgsFileWidget"
+            },
+            {
+              "type": "action",
+              "name": "actionNewVectorLayer"
+            },
+            {
+              "type": "menu",
+              "name": "mLayerMenu",
+              "titles": [
+                "Layer"
+              ]
+            }
+          ],
+          "task": "Create a shapefile layer as a test.",
+          "complete_on": {
+            "type": "layer_added"
+          },
+          "helpers": [
+            "open_new_shp"
+          ],
+          "keywords": [
+            "create shapefile",
+            "new shapefile",
+            "encoding",
+            "utf-8"
+          ]
+        },
+        {
+          "id": "eigene.weiter",
+          "title": "Draw data into the new layer",
+          "text": "<p>The new layer is empty. Select it in the Layers panel, turn on <b>edit mode</b> and draw your features – the next topic, <i>Editing data</i>, shows you exactly how.</p><p>Tip: for quick sketches there is also <i>Layer → Create Layer → New Temporary Scratch Layer</i>. It lives only in memory and can be exported later.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionToggleEditing"
+            }
+          ],
+          "keywords": [
+            "draw",
+            "capture",
+            "temporary layer",
+            "scratch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bearbeiten",
+      "title": "Editing data",
+      "description": "Edit mode, digitizing features, field calculator",
+      "steps": [
+        {
+          "id": "bearbeiten.modus",
+          "title": "Turn on edit mode",
+          "text": "<p>So that data is not changed by accident, you must first put a layer into <b>edit mode</b>: pencil icon with the layer active.</p><p>A pencil then appears next to the layer in the Layers panel, and the digitizing tools become active.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionToggleEditing"
+            }
+          ],
+          "task": "Turn on edit mode for the sample layer.",
+          "complete_on": {
+            "type": "editing_toggled",
+            "state": true
+          },
+          "helpers": [
+            "load_sample_points"
+          ],
+          "keywords": [
+            "edit",
+            "pencil",
+            "editing",
+            "toggle editing"
+          ]
+        },
+        {
+          "id": "bearbeiten.hinzufuegen",
+          "title": "Add features",
+          "text": "<p>With <b>Add Point Feature</b> (correspondingly for lines/polygons) you click into the map. A form for the attributes then appears.</p><p>You finish lines and polygons with a <b>right-click</b>. <b>Ctrl + Z</b> undoes the last step.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionAddFeature"
+            }
+          ],
+          "task": "Add a new point and give it a name.",
+          "complete_on": {
+            "type": "map_tool",
+            "action": "actionAddFeature"
+          },
+          "keywords": [
+            "digitize",
+            "add",
+            "draw",
+            "new feature",
+            "point",
+            "line",
+            "polygon"
+          ]
+        },
+        {
+          "id": "bearbeiten.speichern",
+          "title": "Save edits",
+          "text": "<p>Changes are only written to the data source with <b>Save Layer Edits</b>. When you end edit mode, QGIS asks whether to save or discard.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionSaveActiveLayerEdits"
+            },
+            {
+              "type": "action",
+              "name": "actionToggleEditing"
+            }
+          ],
+          "task": "End edit mode and save while doing so.",
+          "complete_on": {
+            "type": "editing_toggled",
+            "state": false
+          },
+          "keywords": [
+            "save",
+            "changes",
+            "discard",
+            "finish"
+          ]
+        },
+        {
+          "id": "bearbeiten.feldrechner",
+          "title": "The field calculator",
+          "text": "<p>With the <b>field calculator</b> (abacus icon, <b>Ctrl + I</b>) you calculate values for a new or existing field using <b>expressions</b>, e.g.:</p><ul><li><code>\"population\" / 1000</code></li><li><code>upper(\"name\")</code></li><li><code>$area</code> for the area of polygons</li></ul><p>On the right of the dialog you find all functions with help.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionOpenFieldCalculator"
+            }
+          ],
+          "keywords": [
+            "field calculator",
+            "expression",
+            "calculate",
+            "abacus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verarbeitung",
+      "title": "Analysis with the Processing Toolbox",
+      "description": "Hundreds of analysis tools in one place – using Buffer as an example",
+      "steps": [
+        {
+          "id": "verarbeitung.toolbox",
+          "title": "The Processing Toolbox",
+          "text": "<p>The <b>Processing Toolbox</b> (<b>Ctrl + Alt + T</b>) contains hundreds of tools: buffer, intersect, dissolve, raster analysis and much more.</p><p>Tools you used recently are at the very top under <i>Recently Used</i>.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "ProcessingToolbox"
+            }
+          ],
+          "keywords": [
+            "processing",
+            "toolbox",
+            "analysis"
+          ]
+        },
+        {
+          "id": "verarbeitung.suche",
+          "title": "Search for tools",
+          "text": "<p>The easiest way to find a tool is the <b>search box</b> at the top of the toolbox. After just a few letters the matching tools are shown.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "in_dock": "ProcessingToolbox",
+              "name": "QgsFilterLineEdit"
+            },
+            {
+              "type": "class",
+              "in_dock": "ProcessingToolbox",
+              "name": "QLineEdit"
+            },
+            {
+              "type": "dock",
+              "name": "ProcessingToolbox"
+            }
+          ],
+          "task": "Type <i>buffer</i> into the search box.",
+          "complete_on": {
+            "type": "text_entered",
+            "in_dock": "ProcessingToolbox",
+            "texts": [
+              "puffer",
+              "buffer"
+            ]
+          },
+          "keywords": [
+            "search",
+            "find tool",
+            "filter"
+          ]
+        },
+        {
+          "id": "verarbeitung.puffer_finden",
+          "title": "Open the tool",
+          "text": "<p>In the result list you find <b>Vector geometry → Buffer</b>. A <b>double-click</b> opens the tool dialog.</p><p>If you can't find it, simply use the button below.</p>",
+          "targets": [
+            {
+              "type": "item",
+              "in_dock": "ProcessingToolbox",
+              "texts": [
+                "Puffer",
+                "Buffer"
+              ],
+              "depth": 4
+            },
+            {
+              "type": "dock",
+              "name": "ProcessingToolbox"
+            }
+          ],
+          "task": "Open the <i>Buffer</i> tool with a double-click.",
+          "complete_on": {
+            "type": "window_opened",
+            "window": "QgsProcessingAlgorithmDialogBase"
+          },
+          "helpers": [
+            "load_sample_points",
+            "open_buffer"
+          ],
+          "keywords": [
+            "buffer",
+            "distance",
+            "radius"
+          ]
+        },
+        {
+          "id": "verarbeitung.puffer_parameter",
+          "title": "Set the parameters",
+          "text": "<p>Every tool has its <b>parameters</b> on the left, with help for them on the right:</p><ul><li><i>Input layer</i>: <b>Sample cities (Tour)</b></li><li><i>Distance</i>: e.g. <b>0.1</b> – note: the sample layer is in degrees (EPSG:4326), 0.1° is roughly 7–11&nbsp;km. For metric data (EPSG:25832) you enter meters directly.</li><li><i>Buffered</i>: leave empty = temporary layer, or <b>…</b> to save as a file</li></ul>",
+          "targets": [
+            {
+              "type": "class",
+              "window": "QgsProcessingAlgorithmDialogBase",
+              "name": "QScrollArea"
+            },
+            {
+              "type": "window",
+              "window": "QgsProcessingAlgorithmDialogBase"
+            },
+            {
+              "type": "dock",
+              "name": "ProcessingToolbox"
+            }
+          ],
+          "helpers": [
+            "open_buffer"
+          ],
+          "keywords": [
+            "parameters",
+            "input layer",
+            "distance",
+            "unit",
+            "degrees"
+          ]
+        },
+        {
+          "id": "verarbeitung.puffer_start",
+          "title": "Start the tool",
+          "text": "<p><b>Run</b> starts the tool. In the <i>Log</i> tab you see what happens, and the result is added as a new layer.</p><p>Afterwards you can close the window – or start again right away with other parameters.</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsProcessingAlgorithmDialogBase",
+              "texts": [
+                "Starten",
+                "Run"
+              ]
+            },
+            {
+              "type": "window",
+              "window": "QgsProcessingAlgorithmDialogBase"
+            },
+            {
+              "type": "dock",
+              "name": "ProcessingToolbox"
+            }
+          ],
+          "task": "Run the Buffer tool.",
+          "complete_on": {
+            "type": "layer_added"
+          },
+          "helpers": [
+            "open_buffer"
+          ],
+          "keywords": [
+            "run",
+            "start",
+            "execute",
+            "log",
+            "result"
+          ]
+        },
+        {
+          "id": "verarbeitung.historie",
+          "title": "Batch processing and history",
+          "text": "<p>Every tool can also be run as a <b>batch process</b> for many files at once (button at the bottom left of the tool dialog).</p><p>Under <i>Processing → History</i> you find all previous runs including their parameters. With the <b>Modeler</b> you chain several tools into your own workflows.</p>",
+          "targets": [
+            {
+              "type": "menu",
+              "name": "processing",
+              "titles": [
+                "Verarbeitung",
+                "Processing"
+              ]
+            }
+          ],
+          "keywords": [
+            "batch",
+            "history",
+            "modeler",
+            "model"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Exporting data",
+      "description": "Save layers to other formats and coordinate systems",
+      "steps": [
+        {
+          "id": "export.speichern_als",
+          "title": "Save Features As …",
+          "text": "<p>To bring a layer into another format, e.g. for colleagues or a GPS device: right-click the layer → <b>Export → Save Features As …</b></p><p>This is also how you make a <b>temporary layer</b> permanent.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Open “Save Features As …” for the sample cities.",
+          "complete_on": {
+            "type": "window_opened",
+            "window": "QgsVectorLayerSaveAsDialog"
+          },
+          "helpers": [
+            "load_sample_points",
+            "open_save_as"
+          ],
+          "keywords": [
+            "export",
+            "save as",
+            "convert"
+          ]
+        },
+        {
+          "id": "export.format",
+          "title": "Choose the format",
+          "text": "<p>At the very top you choose the <b>format</b>, e.g.:</p><ul><li><b>GeoPackage</b> – the default for continuing in QGIS</li><li><b>ESRI Shapefile</b> – for ArcGIS and older programs</li><li><b>GeoJSON</b> – for web maps</li><li><b>Keyhole Markup Language (KML)</b> – for Google Earth</li><li><b>AutoCAD DXF</b> – for CAD</li><li><b>Comma Separated Value (CSV)</b> and <b>MS Office Open XML spreadsheet (XLSX)</b> – for spreadsheets</li></ul>",
+          "targets": [
+            {
+              "type": "object",
+              "window": "QgsVectorLayerSaveAsDialog",
+              "name": "mFormatComboBox"
+            },
+            {
+              "type": "class",
+              "window": "QgsVectorLayerSaveAsDialog",
+              "name": "QComboBox",
+              "texts": [
+                "GeoPackage",
+                "ESRI Shapefile"
+              ]
+            },
+            {
+              "type": "window",
+              "window": "QgsVectorLayerSaveAsDialog"
+            },
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "helpers": [
+            "open_save_as"
+          ],
+          "keywords": [
+            "format",
+            "geojson",
+            "kml",
+            "dxf",
+            "csv",
+            "excel",
+            "xlsx"
+          ]
+        },
+        {
+          "id": "export.datei_kbs",
+          "title": "File name and coordinate system",
+          "text": "<p>Under <b>File name</b> choose folder and name via <b>…</b>. For GeoPackage you also specify a <b>Layer name</b>.</p><p>With the <b>CRS</b> you can <b>reproject</b> the data on export – e.g. to EPSG:4326 (WGS&nbsp;84) for GPS devices and KML, or to EPSG:25832 for working with official data.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "window": "QgsVectorLayerSaveAsDialog",
+              "name": "QgsFileWidget"
+            },
+            {
+              "type": "window",
+              "window": "QgsVectorLayerSaveAsDialog"
+            },
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "helpers": [
+            "open_save_as"
+          ],
+          "keywords": [
+            "file name",
+            "reproject",
+            "crs",
+            "wgs84",
+            "4326"
+          ]
+        },
+        {
+          "id": "export.optionen",
+          "title": "Selected only, fields, add to map",
+          "text": "<p>Useful options in the dialog:</p><ul><li><b>Save only selected features</b> – exports only the features selected in yellow</li><li><b>Select fields to export</b> – leave out unneeded columns</li><li><b>Add saved file to map</b> – loads the result directly as a new layer</li></ul><p>A <b>filter</b> that is set is taken into account, by the way – only what the filter leaves is exported.</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsVectorLayerSaveAsDialog",
+              "texts": [
+                "Nur gewählte Objekte speichern",
+                "Save only selected features"
+              ]
+            },
+            {
+              "type": "window",
+              "window": "QgsVectorLayerSaveAsDialog"
+            },
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "task": "Export the sample cities as GeoPackage and confirm with OK.",
+          "complete_on": {
+            "type": "window_closed",
+            "window": "QgsVectorLayerSaveAsDialog"
+          },
+          "helpers": [
+            "open_save_as"
+          ],
+          "keywords": [
+            "selected only",
+            "select fields",
+            "add to map",
+            "filter export"
+          ]
+        },
+        {
+          "id": "export.temporaer",
+          "title": "Save temporary layers permanently",
+          "text": "<p>Temporary layers (chip icon in the Layers panel) are lost when you close QGIS. Clicking the <b>chip icon</b> directly opens the <i>Save Scratch Layer</i> dialog – the result replaces the temporary layer in the project.</p>",
+          "targets": [
+            {
+              "type": "dock",
+              "name": "Layers"
+            }
+          ],
+          "keywords": [
+            "temporary",
+            "permanent",
+            "chip",
+            "scratch",
+            "memory"
+          ]
+        },
+        {
+          "id": "export.karte",
+          "title": "Export the map as an image or PDF",
+          "text": "<p>For a quick screenshot of the map canvas: <i>Project → Import/Export → <b>Export Map to Image …</b></i> or <i>Export Map to PDF …</i> – with selectable resolution and scale.</p><p>For a proper map with legend, scale bar and title, use a <b>print layout</b> – see the topic <i>Printing and exporting maps</i>.</p>",
+          "targets": [
+            {
+              "type": "menu",
+              "name": "mProjectMenu",
+              "titles": [
+                "Projekt",
+                "Project"
+              ]
+            }
+          ],
+          "keywords": [
+            "map to image",
+            "png",
+            "pdf",
+            "screenshot",
+            "resolution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Printing and exporting maps",
+      "description": "Print layout with map, legend, scale – in the layout window",
+      "steps": [
+        {
+          "id": "layout.neu",
+          "title": "Create a print layout",
+          "text": "<p>For printouts and PDFs you create a <b>print layout</b>: <i>Project → New Print Layout</i> (<b>Ctrl + P</b>). A project can contain any number of layouts.</p><p>The <b>Layout Manager</b> (highlighted) reopens existing layouts. With the button below the tour creates one for you right away.</p>",
+          "targets": [
+            {
+              "type": "action",
+              "name": "actionShowLayoutManager"
+            },
+            {
+              "type": "menu",
+              "name": "mProjectMenu",
+              "titles": [
+                "Projekt",
+                "Project"
+              ]
+            }
+          ],
+          "task": "Create a new print layout (Ctrl + P) with any name.",
+          "complete_on": {
+            "type": "layout_opened"
+          },
+          "helpers": [
+            "open_layout"
+          ],
+          "keywords": [
+            "print",
+            "layout",
+            "pdf",
+            "print composer",
+            "ctrl+p",
+            "create map"
+          ]
+        },
+        {
+          "id": "layout.fenster",
+          "title": "The layout window",
+          "text": "<p>The layout opens in its <b>own window</b>. In the middle you see the <b>page</b> (A4 landscape by default).</p><p>Navigating works like in the map: the <b>mouse wheel</b> zooms, hold the <b>space bar</b> to pan the page. Change the page size with a right-click on the page → <i>Page Properties</i>.</p>",
+          "targets": [
+            {
+              "type": "class",
+              "window": "QgsLayoutDesignerDialog",
+              "name": "QgsLayoutView"
+            },
+            {
+              "type": "window",
+              "window": "QgsLayoutDesignerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionShowLayoutManager"
+            }
+          ],
+          "helpers": [
+            "open_layout"
+          ],
+          "keywords": [
+            "layout window",
+            "page",
+            "sheet",
+            "a4",
+            "page size"
+          ]
+        },
+        {
+          "id": "layout.karte",
+          "title": "Insert the map",
+          "text": "<p>Click <b>Add Map</b> and then drag a <b>rectangle</b> on the page. The current map view from the main window appears in it.</p><p>You move the view inside the frame with the <i>Move Item Content</i> tool (key <b>C</b>).</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsLayoutDesignerDialog",
+              "texts": [
+                "Karte hinzufügen",
+                "Add Map"
+              ]
+            },
+            {
+              "type": "toolbar",
+              "window": "QgsLayoutDesignerDialog",
+              "name": "mToolsToolbar"
+            },
+            {
+              "type": "window",
+              "window": "QgsLayoutDesignerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionShowLayoutManager"
+            }
+          ],
+          "task": "Insert a map into the layout.",
+          "complete_on": {
+            "type": "layout_item_added",
+            "item_type": "QgsLayoutItemMap"
+          },
+          "helpers": [
+            "open_layout"
+          ],
+          "keywords": [
+            "insert map",
+            "map item",
+            "rectangle",
+            "extent"
+          ]
+        },
+        {
+          "id": "layout.eigenschaften",
+          "title": "Item properties",
+          "text": "<p>In the <b>Item Properties</b> panel on the right you adjust the currently selected item. For the map, e.g.:</p><ul><li><b>Scale</b> – set a fixed value, e.g. 1:50000</li><li><i>Set Map Extent to Match Main Canvas Extent</i> – takes the view from the main window</li><li><b>Grids</b> – coordinate grid at the edge</li><li><b>Frame</b> and <b>Background</b></li></ul>",
+          "targets": [
+            {
+              "type": "dock",
+              "window": "QgsLayoutDesignerDialog",
+              "name": "ItemDock"
+            },
+            {
+              "type": "window",
+              "window": "QgsLayoutDesignerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionShowLayoutManager"
+            }
+          ],
+          "keywords": [
+            "item properties",
+            "scale",
+            "grid",
+            "frame",
+            "properties"
+          ],
+          "helpers": [
+            "open_layout"
+          ]
+        },
+        {
+          "id": "layout.legende",
+          "title": "Insert a legend",
+          "text": "<p>With <b>Add Legend</b> you drag a rectangle here, too. The legend automatically takes over the layers and symbols.</p><p>In the item properties you can turn off <i>Auto update</i> and then rename or remove individual entries – e.g. the background map.</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsLayoutDesignerDialog",
+              "texts": [
+                "Legende hinzufügen",
+                "Add Legend"
+              ]
+            },
+            {
+              "type": "toolbar",
+              "window": "QgsLayoutDesignerDialog",
+              "name": "mToolsToolbar"
+            },
+            {
+              "type": "window",
+              "window": "QgsLayoutDesignerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionShowLayoutManager"
+            }
+          ],
+          "task": "Insert a legend.",
+          "complete_on": {
+            "type": "layout_item_added",
+            "item_type": "QgsLayoutItemLegend"
+          },
+          "keywords": [
+            "legend",
+            "symbols"
+          ],
+          "helpers": [
+            "open_layout"
+          ]
+        },
+        {
+          "id": "layout.massstab",
+          "title": "Scale bar and north arrow",
+          "text": "<p>A map usually also needs a <b>scale bar</b> and a <b>north arrow</b>. Both are in the same toolbar (or in the <i>Add Item</i> menu).</p><p>For a <b>title</b> use <i>Add Label</i>.</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsLayoutDesignerDialog",
+              "texts": [
+                "Maßstabsleiste hinzufügen",
+                "Add Scale Bar"
+              ]
+            },
+            {
+              "type": "toolbar",
+              "window": "QgsLayoutDesignerDialog",
+              "name": "mToolsToolbar"
+            },
+            {
+              "type": "window",
+              "window": "QgsLayoutDesignerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionShowLayoutManager"
+            }
+          ],
+          "task": "Insert a scale bar.",
+          "complete_on": {
+            "type": "layout_item_added",
+            "item_type": "QgsLayoutItemScaleBar"
+          },
+          "keywords": [
+            "scale bar",
+            "north arrow",
+            "title",
+            "label"
+          ],
+          "helpers": [
+            "open_layout"
+          ]
+        },
+        {
+          "id": "layout.export",
+          "title": "Export as PDF or image",
+          "text": "<p>Done? Save the map with <b>Export as PDF</b> (or <i>Layout → Export as PDF</i>). There is also export as an image (PNG/JPG) and as SVG, as well as direct printing.</p><p>The layout is saved with the project – so you can reopen and adjust it at any time.</p>",
+          "targets": [
+            {
+              "type": "button",
+              "window": "QgsLayoutDesignerDialog",
+              "texts": [
+                "Als PDF exportieren",
+                "Export as PDF"
+              ]
+            },
+            {
+              "type": "menu",
+              "window": "QgsLayoutDesignerDialog",
+              "titles": [
+                "Layout"
+              ]
+            },
+            {
+              "type": "window",
+              "window": "QgsLayoutDesignerDialog"
+            },
+            {
+              "type": "action",
+              "name": "actionShowLayoutManager"
+            }
+          ],
+          "keywords": [
+            "export",
+            "pdf",
+            "png",
+            "image",
+            "print",
+            "save"
+          ],
+          "helpers": [
+            "open_layout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erweiterungen",
+      "title": "Plugins and help",
+      "description": "Plugins, settings and where to find help",
+      "steps": [
+        {
+          "id": "erweiterungen.plugins",
+          "title": "Plugins",
+          "text": "<p>QGIS can be extended with over a thousand <b>plugins</b> – e.g. <i>QuickMapServices</i> for background maps or <i>Plugin Reloader</i> for developers.</p><p>Under <i>Plugins → Manage and Install Plugins …</i> you search for, install and update plugins. This tour, by the way, is a plugin itself.</p>",
+          "targets": [
+            {
+              "type": "menu",
+              "name": "mPluginMenu",
+              "titles": [
+                "Erweiterungen",
+                "Plugins"
+              ]
+            }
+          ],
+          "keywords": [
+            "plugin",
+            "extension",
+            "install",
+            "quickmapservices"
+          ]
+        },
+        {
+          "id": "erweiterungen.einstellungen",
+          "title": "Customize the interface",
+          "text": "<p>Under <i>Settings → Options</i> you find e.g. language, default CRS, interface font size and proxy. Via <i>View → Panels</i> or <i>View → Toolbars</i> you show and hide areas.</p><p>If the interface ever gets “messed up”: under <i>Settings → User Profiles</i> you can create separate profiles, e.g. one for experimenting.</p>",
+          "targets": [
+            {
+              "type": "menu",
+              "name": "mSettingsMenu",
+              "titles": [
+                "Einstellungen",
+                "Settings"
+              ]
+            }
+          ],
+          "keywords": [
+            "settings",
+            "options",
+            "language",
+            "profile",
+            "proxy",
+            "panels",
+            "font size"
+          ]
+        },
+        {
+          "id": "erweiterungen.hilfe",
+          "title": "Where do I find help?",
+          "text": "<p>In almost every dialog, <b>F1</b> or the <i>Help</i> button opens the matching page of the user manual.</p><p>The <b>Help</b> menu leads to the manual and to this tour. You can also always find the tour via the compass icon in the toolbar.</p><ul><li><a href='https://docs.qgis.org/latest/en/docs/user_manual/'>User Manual (English)</a></li><li><a href='https://gis.stackexchange.com/questions/tagged/qgis'>Questions &amp; answers on GIS StackExchange</a></li></ul>",
+          "targets": [
+            {
+              "type": "menu",
+              "name": "mHelpMenu",
+              "titles": [
+                "Hilfe",
+                "Help"
+              ]
+            }
+          ],
+          "keywords": [
+            "help",
+            "f1",
+            "manual",
+            "documentation",
+            "support"
+          ]
+        }
+      ]
+    }
+  ]
+}

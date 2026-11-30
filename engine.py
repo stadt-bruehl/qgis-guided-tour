@@ -151,7 +151,7 @@ class TourEngine(QObject):
         self._watching = False
 
     def run_helper(self, name):
-        helpers.run(name, self.iface)
+        helpers.run(name, self.iface, getattr(self.content, "language", "de"))
 
     def cleanup(self):
         self._reset()
