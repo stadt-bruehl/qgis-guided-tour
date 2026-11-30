@@ -1,4 +1,4 @@
-# Guided Tour – QGIS plugin (0.0.2)
+# Guided Tour – QGIS plugin (0.0.3)
 
 Interactive introduction to the QGIS user interface as a dock widget. UI elements are
 highlighted directly in the QGIS window (spotlight with an orange frame) – also in dialogs
