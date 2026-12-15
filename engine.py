@@ -5,9 +5,11 @@
 from qgis.PyQt.QtCore import QObject, QTimer, pyqtSignal
 
 from . import helpers
+from .compat import WARNING, log
 from .highlight import OverlayManager
 from .progress import get_bool, set_value
 from .targets import TargetResolver
+from .translate import tr
 from .watchers import CompletionWatcher
 
 MODE_FULL = "full"
@@ -151,7 +153,13 @@ class TourEngine(QObject):
         self._watching = False
 
     def run_helper(self, name):
-        helpers.run(name, self.iface, getattr(self.content, "language", "de"))
+        try:
+            helpers.run(name, self.iface, getattr(self.content, "language", "de"))
+        except Exception as e:  # robust against differing QGIS versions
+            log("Helper {} failed: {!r}".format(name, e), WARNING)
+            self.iface.messageBar().pushMessage(
+                tr("Guided Tour"), tr("This action is not available in this QGIS version."),
+                level=WARNING, duration=6)
 
     def cleanup(self):
         self._reset()

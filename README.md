@@ -41,7 +41,7 @@ in the toolbar or *Help → Guided Tour through QGIS*.
 | `targets.py` | Finds UI elements (docks, toolbars, actions, menus, list entries, buttons – also in other windows) |
 | `highlight.py` | Spotlight overlay (transparent to mouse events), one overlay per window/dialog |
 | `watchers.py` | Task detection via QGIS signals (layer added, tool active, …) |
-| `helpers.py` | Buttons such as “Load OpenStreetMap background”, “Create sample point layer”, “Open buffer tool”, “Open new print layout”, “Open filter dialog for the layer”, “Create new GeoPackage layer”, “Open ‘Save Features As …’”, “Enable labeling automatically” |
+| `helpers.py` | Buttons such as “Load OpenStreetMap background”, “Create sample point layer”, “Open buffer tool”, “Open new print layout”, “Open filter dialog for the layer”, “Create new GeoPackage layer”, “Open ‘Save Features As …’”, “Enable labeling automatically”; buttons that call a method of another plugin (see `content/HOWTO_new_tour.md`) |
 | `translate.py` | UI translation (loads `i18n/guided_tour_<lang>.qm` for the QGIS/system language) |
 | `progress.py` | Progress/options in the QGIS settings (`guided_tour/…`) |
 | `content/tour_de.json` | **All texts** (informal German “Du” form): 15 topics, 82 steps |
@@ -83,6 +83,22 @@ language. English is the source language; German is included. Tour content has i
 - Run `python3 tools/build_translations.py` (needs Qt's `lrelease`) to write
   `i18n/guided_tour_<lang>.ts` and compile `i18n/guided_tour_<lang>.qm`. Commit both files.
 - A new language: add `tools/translations/<lang>.json` and run the script.
+
+## Checking a QGIS version
+
+`tools/smoke_test.py` loads the plugin in a real, running QGIS, resolves the targets and starts
+the task detection of every step, and reports exceptions, missing actions and
+DeprecationWarnings (candidates for breakage in the next major QGIS version). Run it from the
+repository root, with a throw-away profile:
+
+```
+QT_QPA_PLATFORM=offscreen qgis --nologo --noversioncheck --noplugins \
+    --profiles-path /tmp/gt-profile --code tools/smoke_test.py
+```
+
+The report goes to stdout and `smoke_report.json`. Actions are looked up via `iface`
+(`iface.actionPan()`) and, if `iface` does not offer them, via the objectName in the main
+window (`mActionPan`), because the set of actions on `iface` differs between QGIS versions.
 
 ## Separate window / second screen
 

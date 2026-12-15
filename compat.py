@@ -26,3 +26,25 @@ SUCCESS = _level("Success")
 
 def log(message, level=INFO):
     QgsMessageLog.logMessage(str(message), LOG_TAG, level)
+
+
+def find_action(iface, name):
+    """QAction by the name of its iface method, e.g. ``actionPan``.
+
+    Not every QGIS action is exposed on QgisInterface (e.g. ``actionDataSourceManager``
+    is not), and the set differs between QGIS versions. If the method is missing, the
+    action is looked up in the main window by its objectName (``mActionPan``)."""
+    attr = getattr(iface, name, None)
+    if callable(attr):
+        try:
+            act = attr()
+        except Exception:
+            act = None
+        if act is not None:
+            return act
+    if name.startswith("action") and len(name) > len("action"):
+        try:
+            return iface.mainWindow().findChild(QAction, "mA" + name[1:])
+        except RuntimeError:
+            return None
+    return None

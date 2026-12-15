@@ -42,8 +42,8 @@ JSON file structure::
 ``targets`` is a list of alternatives – the first one found in the current
 interface is highlighted (see targets.py).
 ``complete_on`` describes how to detect that the task is done
-(see watchers.py). ``helpers`` are buttons that e.g. load sample data
-(see helpers.py).
+(see watchers.py). ``helpers`` are buttons that e.g. load sample data or call a method of
+another plugin (see helpers.py).
 """
 
 import json
@@ -51,7 +51,7 @@ import logging
 import os
 import re
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import List, Optional, Union
 
 from .compat import WARNING, log
 from .translate import language
@@ -68,7 +68,7 @@ class Step:
     targets: List[dict] = field(default_factory=list)
     task: str = ""
     complete_on: Optional[dict] = None
-    helpers: List[str] = field(default_factory=list)
+    helpers: List[Union[str, dict]] = field(default_factory=list)
     keywords: List[str] = field(default_factory=list)
 
     def search_text(self):

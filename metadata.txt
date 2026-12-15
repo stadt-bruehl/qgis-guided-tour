@@ -1,7 +1,7 @@
 [general]
 name=Guided Tour
 qgisMinimumVersion=3.22
-qgisMaximumVersion=3.99
+qgisMaximumVersion=4.99
 supportsQt6=True
 description=Interactive guided tour through the QGIS user interface
 about=Guides new users step by step through the most important elements of QGIS. The elements are highlighted and explained directly in the interface, and small tasks are detected automatically. All topics remain available in the dock widget as a reference after the tour. The tour content is available in German and English; it follows the QGIS user interface language (German is used for other languages).

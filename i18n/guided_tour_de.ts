@@ -64,149 +64,179 @@
         <translation>&lt;b&gt;Ihre Aufgabe:&lt;/b&gt; {}</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="272"/>
+        <location filename="../engine.py" line="161"/>
+        <source>This action is not available in this QGIS version.</source>
+        <translation>Diese Aktion ist in dieser QGIS-Version nicht verfügbar.</translation>
+    </message>
+    <message>
+        <location filename="../helpers.py" line="284"/>
         <source>Load OpenStreetMap background</source>
         <translation>OpenStreetMap-Hintergrund laden</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="273"/>
+        <location filename="../helpers.py" line="285"/>
         <source>Create sample point layer</source>
         <translation>Beispiel-Punktlayer erzeugen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="274"/>
+        <location filename="../helpers.py" line="286"/>
         <source>Zoom to all layers</source>
         <translation>Auf alle Layer zoomen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="275"/>
+        <location filename="../helpers.py" line="287"/>
         <source>Open Data Source Manager</source>
         <translation>Datenquellenverwaltung öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="276"/>
+        <location filename="../helpers.py" line="288"/>
         <source>Open new print layout</source>
         <translation>Neues Drucklayout öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="277"/>
+        <location filename="../helpers.py" line="289"/>
         <source>Open buffer tool</source>
         <translation>Puffer-Werkzeug öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="278"/>
+        <location filename="../helpers.py" line="290"/>
         <source>Open filter dialog for the layer</source>
         <translation>Filter-Dialog für den Layer öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="279"/>
+        <location filename="../helpers.py" line="291"/>
         <source>Remove all filters</source>
         <translation>Alle Filter entfernen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="280"/>
+        <location filename="../helpers.py" line="292"/>
         <source>Open “Save Features As …”</source>
         <translation>„Objekte speichern als …“ öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="281"/>
+        <location filename="../helpers.py" line="293"/>
         <source>Create new GeoPackage layer</source>
         <translation>Neuen GeoPackage-Layer erstellen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="282"/>
+        <location filename="../helpers.py" line="294"/>
         <source>Create new shapefile layer</source>
         <translation>Neuen Shapefile-Layer erstellen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="283"/>
+        <location filename="../helpers.py" line="295"/>
         <source>Open Layer Styling panel</source>
         <translation>Layer-Stile-Panel öffnen</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="284"/>
+        <location filename="../helpers.py" line="296"/>
         <source>Enable labeling automatically</source>
         <translation>Beschriftung automatisch aktivieren</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="83"/>
+        <location filename="../helpers.py" line="96"/>
         <source>OpenStreetMap was loaded as the background map.</source>
         <translation>OpenStreetMap wurde als Hintergrundkarte geladen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="224"/>
+        <location filename="../helpers.py" line="145"/>
+        <source>Please open it via Layer → Data Source Manager (Ctrl + L).</source>
+        <translation>Bitte über Layer → Datenquellenverwaltung (Strg + L) öffnen.</translation>
+    </message>
+    <message>
+        <location filename="../helpers.py" line="236"/>
         <source>Please right-click the layer → Export → Save Features As … to open it.</source>
         <translation>Bitte mit Rechtsklick auf den Layer → Exportieren → Objekte speichern als … öffnen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="228"/>
+        <location filename="../helpers.py" line="240"/>
         <source>Please open it via Layer → Create Layer → New GeoPackage Layer.</source>
         <translation>Bitte über Layer → Layer erstellen → Neuer GeoPackage-Layer öffnen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="232"/>
+        <location filename="../helpers.py" line="244"/>
         <source>Please open it via Layer → Create Layer → New Shapefile Layer.</source>
         <translation>Bitte über Layer → Layer erstellen → Neuer Shapefile-Layer öffnen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="71"/>
+        <location filename="../helpers.py" line="84"/>
         <source>The OpenStreetMap map is already loaded.</source>
         <translation>Die OpenStreetMap-Karte ist bereits geladen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="76"/>
+        <location filename="../helpers.py" line="89"/>
         <source>OpenStreetMap could not be loaded – please check your internet connection or proxy.</source>
         <translation>OpenStreetMap konnte nicht geladen werden – bitte Internetverbindung oder Proxy prüfen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="118"/>
+        <location filename="../helpers.py" line="131"/>
         <source>The existing sample layer belongs to a tour in another language – a new sample layer with matching field names was created.</source>
         <translation>Der vorhandene Beispiel-Layer gehört zu einer Tour in einer anderen Sprache – es wurde ein neuer Beispiel-Layer mit passenden Feldnamen erzeugt.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="176"/>
+        <location filename="../helpers.py" line="189"/>
         <source>Please select a vector layer in the Layers panel first (or create the sample point layer).</source>
         <translation>Bitte zuerst im Layer-Panel einen Vektorlayer auswählen (oder den Beispiel-Punktlayer erzeugen).</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="217"/>
+        <location filename="../helpers.py" line="229"/>
         <source>No filter is currently set.</source>
         <translation>Aktuell ist kein Filter gesetzt.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="240"/>
+        <location filename="../helpers.py" line="252"/>
         <source>Please press F7 to open the Layer Styling panel.</source>
         <translation>Bitte F7 drücken, um das Layer-Stile-Panel zu öffnen.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="255"/>
+        <location filename="../helpers.py" line="267"/>
         <source>The layer has no fields that could be labeled.</source>
         <translation>Der Layer hat keine Felder, die beschriftet werden könnten.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="122"/>
+        <location filename="../helpers.py" line="358"/>
+        <source>Invalid helper entry in the tour file (details in the log).</source>
+        <translation>Ungültiger Hilfsknopf in der Tour-Datei (Details im Protokoll).</translation>
+    </message>
+    <message>
+        <location filename="../helpers.py" line="135"/>
         <source>A sample point layer with ten cities is now available.</source>
         <translation>Ein Beispiel-Punktlayer mit zehn Städten steht jetzt bereit.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="156"/>
+        <location filename="../helpers.py" line="169"/>
         <source>The Processing plugin is not active (Plugins → Processing).</source>
         <translation>Das Processing-Plugin ist nicht aktiv (Erweiterungen → Processing).</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="268"/>
+        <location filename="../helpers.py" line="280"/>
         <source>Labeling enabled with field “{}”.</source>
         <translation>Beschriftung mit dem Feld „{}“ aktiviert.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="217"/>
+        <location filename="../helpers.py" line="229"/>
         <source>{} filter(s) removed.</source>
         <translation>{} Filter entfernt.</translation>
     </message>
     <message>
-        <location filename="../helpers.py" line="297"/>
+        <location filename="../helpers.py" line="363"/>
+        <source>The plugin “{}” is not active (Plugins → Manage and Install Plugins).</source>
+        <translation>Das Plugin „{}“ ist nicht aktiv (Erweiterungen → Erweiterungen verwalten und installieren).</translation>
+    </message>
+    <message>
+        <location filename="../helpers.py" line="368"/>
+        <source>The plugin “{}” does not offer the action “{}”.</source>
+        <translation>Das Plugin „{}“ bietet die Aktion „{}“ nicht an.</translation>
+    </message>
+    <message>
+        <location filename="../helpers.py" line="385"/>
         <source>Unknown helper action: {}</source>
         <translation>Unbekannte Hilfsaktion: {}</translation>
+    </message>
+    <message>
+        <location filename="../helpers.py" line="374"/>
+        <source>The action of the plugin “{}” failed (details in the log).</source>
+        <translation>Die Aktion des Plugins „{}“ ist fehlgeschlagen (Details im Protokoll).</translation>
     </message>
     <message>
         <location filename="../plugin.py" line="46"/>
