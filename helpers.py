@@ -1,6 +1,19 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Helper actions a step can offer as a button (e.g. load sample data)."""
+"""Helper actions a step can offer as a button (e.g. load sample data).
+
+A helper entry in a tour file is either the name of a built-in helper (see ``HELPERS``) or
+an object that calls a method of another, loaded plugin::
+
+    {"plugin": "my_plugin", "method": "open_for_tour", "args": [true],
+     "label": "Open My Plugin", "opens_dialog": false}
+
+``plugin`` is the folder or display name of the plugin (case, spaces, '_' and '-' ignored),
+``method`` a public method of the plugin object (the one ``classFactory`` returned), ``args``
+optional simple values, ``label`` the button text (the tour file has one language, so it is
+not translated) and ``opens_dialog`` hides the button in the companion window while a modal
+dialog is open, like the built-in ``open_*`` helpers.
+"""
 
 import inspect
 
@@ -14,7 +27,7 @@ from qgis.core import (
     QgsVectorLayer,
 )
 
-from .compat import INFO, SUCCESS, WARNING
+from .compat import INFO, SUCCESS, WARNING, find_action, log
 from .translate import tr
 
 TAG = "guided_tour/helper"
@@ -129,7 +142,7 @@ def zoom_full(iface):
 
 
 def open_dsm(iface):
-    iface.actionDataSourceManager().trigger()
+    _trigger(iface, "actionDataSourceManager", tr("Please open it via Layer → Data Source Manager (Ctrl + L)."))
 
 
 def open_layout(iface):
@@ -181,8 +194,7 @@ def _work_layer(iface):
 
 
 def _trigger(iface, action_name, fallback_text):
-    attr = getattr(iface, action_name, None)
-    act = attr() if callable(attr) else None
+    act = find_action(iface, action_name)
     if act is None:
         _message(iface, fallback_text, WARNING)
         return
@@ -285,18 +297,94 @@ HELPERS = {
 }
 
 
-def label(name):
-    return tr(HELPERS.get(name, (name, None))[0])
+PLUGIN_KEYS = {"plugin", "method", "args", "label", "opens_dialog"}
+_ARG_TYPES = (str, int, float, bool, type(None))
 
 
-def run(name, iface, language="de"):
+def check_entry(entry):
+    """Error text for a helper entry of a tour file, or None if it is valid."""
+    if isinstance(entry, str):
+        return None if entry in HELPERS else "unknown helper: {}".format(entry)
+    if not isinstance(entry, dict):
+        return "a helper must be a name or an object: {!r}".format(entry)
+    unknown = set(entry) - PLUGIN_KEYS
+    if unknown:
+        return "unknown keys in helper {!r}: {}".format(entry, ", ".join(sorted(unknown)))
+    plugin, method = entry.get("plugin"), entry.get("method")
+    if not isinstance(plugin, str) or not plugin.strip():
+        return "\"plugin\" is missing in helper {!r}".format(entry)
+    if not isinstance(method, str) or not method.isidentifier() or method.startswith("_"):
+        return "\"method\" must be the name of a public method: {!r}".format(entry)
+    args = entry.get("args", [])
+    if not isinstance(args, list) or not all(isinstance(a, _ARG_TYPES) for a in args):
+        return "\"args\" must be a list of texts, numbers, true/false or null: {!r}".format(entry)
+    if not isinstance(entry.get("label", ""), str):
+        return "\"label\" must be a text: {!r}".format(entry)
+    return None
+
+
+def label(entry):
+    if isinstance(entry, dict):
+        return entry.get("label") or "{}: {}".format(entry.get("plugin"), entry.get("method"))
+    return tr(HELPERS.get(entry, (entry, None))[0])
+
+
+def hidden_in_dialog(entry):
+    """True for helpers that open a dialog: pointless while a modal dialog is open."""
+    if isinstance(entry, dict):
+        return bool(entry.get("opens_dialog"))
+    return str(entry).startswith("open_")
+
+
+def _loaded_plugin(name):
+    """The plugin object of a loaded plugin, by folder or display name."""
+    from qgis.utils import pluginMetadata, plugins
+
+    from .content import _norm
+
+    if name in plugins:
+        return plugins[name]
+    wanted = _norm(name)
+    for folder, plugin in plugins.items():
+        if wanted in (_norm(folder), _norm(pluginMetadata(folder, "name"))):
+            return plugin
+    return None
+
+
+def _run_plugin(entry, iface):
+    error = check_entry(entry)
+    if error:
+        log("Invalid helper entry: " + error, WARNING)
+        _message(iface, tr("Invalid helper entry in the tour file (details in the log)."), WARNING)
+        return
+    name, method = entry["plugin"], entry["method"]
+    plugin = _loaded_plugin(name)
+    if plugin is None:
+        _message(iface, tr("The plugin “{}” is not active (Plugins → Manage and Install Plugins).").format(name),
+                 WARNING)
+        return
+    func = getattr(plugin, method, None)
+    if not callable(func):
+        _message(iface, tr("The plugin “{}” does not offer the action “{}”.").format(name, method), WARNING)
+        return
+    try:
+        func(*entry.get("args", []))
+    except Exception as e:  # an error in the other plugin must not break the tour
+        log("Plugin helper {}.{} failed: {!r}".format(name, method, e), WARNING)
+        _message(iface, tr("The action of the plugin “{}” failed (details in the log).").format(name), WARNING)
+
+
+def run(entry, iface, language="de"):
     """Run a helper. ``language`` is the language of the loaded tour; it is passed to helpers
     that accept a ``language`` keyword argument (e.g. for the sample data)."""
-    entry = HELPERS.get(name)
-    if entry is None:
-        _message(iface, tr("Unknown helper action: {}").format(name), WARNING)
+    if isinstance(entry, dict):
+        _run_plugin(entry, iface)
         return
-    func = entry[1]
+    found = HELPERS.get(entry)
+    if found is None:
+        _message(iface, tr("Unknown helper action: {}").format(entry), WARNING)
+        return
+    func = found[1]
     if "language" in inspect.signature(func).parameters:
         func(iface, language=language)
     else:

@@ -154,7 +154,7 @@ the main window.
 
 ## 5. Helpers
 
-`helpers` is a list of IDs. Each becomes a button below the step text. Available IDs
+`helpers` is a list of IDs (or objects that call another plugin, see below). Each becomes a button below the step text. Available IDs
 (see `helpers.py`):
 
 `load_osm`, `load_sample_points`, `zoom_full`, `open_dsm`, `open_layout`, `open_buffer`,
@@ -170,6 +170,48 @@ loaded tour file (e.g. `de`, `en`).
 with the fields `name`, `einwohner`, `typ`; English tour → `Sample cities (Tour)` with `name`,
 `population`, `type`. Use these names in texts and targets of the matching language. For another
 language add an entry to `_SAMPLE_TEXT` in `helpers.py` (otherwise the German names are used).
+
+### Calling another plugin
+
+A tour for your own plugin can offer a button that calls a method of that plugin, e.g. to open
+its panel. Instead of an ID, put an object into `helpers`:
+
+```json
+"helpers": [
+  {"plugin": "my_plugin", "method": "open_for_tour", "args": [true],
+   "label": "Open My Plugin"}
+]
+```
+
+| Key | Meaning |
+|---|---|
+| `plugin` | Folder name or display name of the plugin (case, spaces, `_` and `-` ignored) |
+| `method` | Method of the plugin object, i.e. the object your `classFactory` returns |
+| `args` | Optional: arguments, only texts, numbers, `true`/`false` and `null` |
+| `label` | Button text. Write it in the language of the tour file; it is not translated |
+| `opens_dialog` | Optional: `true` hides the button while a modal dialog is open (like the `open_*` helpers) |
+
+Rules:
+
+- The plugin must be loaded. Otherwise the button shows a hint to activate it. Combine the
+  helper with `requires_plugin` in the `tour` block so the tour only appears where the plugin
+  is installed.
+- Methods whose name starts with `_` cannot be called.
+- If the method raises an exception, the tour shows a hint and writes the details to the
+  QGIS log; the tour continues.
+- The method name becomes an interface of your plugin: if you rename the method, the button
+  stops working. Best offer a dedicated, stable method for the tour, e.g.:
+
+```python
+class MyPlugin:
+    def open_for_tour(self):
+        """Called by the Guided Tour; keep the name stable."""
+        self.dock.show()
+        self.dock.raise_()
+```
+
+`tools/smoke_test.py` checks the helper entries of all tour files (unknown IDs, missing or
+invalid keys).
 
 ## 6. Checklist
 

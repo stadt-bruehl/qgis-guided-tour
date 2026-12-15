@@ -148,7 +148,7 @@ class CompanionPanel(QFrame):
             if w is not None:
                 w.deleteLater()
         for name in step.helpers:
-            if name.startswith("open_"):
+            if helpers.hidden_in_dialog(name):
                 continue  # dialog openers are pointless while a dialog is open
             btn = QPushButton(helpers.label(name))
             btn.setAutoDefault(False)

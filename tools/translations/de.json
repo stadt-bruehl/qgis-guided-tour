@@ -73,5 +73,11 @@
  "Mark all steps of the tour “{}” as “open” again?": "Alle Schritte der Tour „{}“ wieder als „offen“ markieren?",
  "Complete tour · Step {} of {} · {}": "Gesamte Tour · Schritt {} von {} · {}",
  "{} · Step {} of {}": "{} · Schritt {} von {}",
- "The existing sample layer belongs to a tour in another language – a new sample layer with matching field names was created.": "Der vorhandene Beispiel-Layer gehört zu einer Tour in einer anderen Sprache – es wurde ein neuer Beispiel-Layer mit passenden Feldnamen erzeugt."
+ "The existing sample layer belongs to a tour in another language – a new sample layer with matching field names was created.": "Der vorhandene Beispiel-Layer gehört zu einer Tour in einer anderen Sprache – es wurde ein neuer Beispiel-Layer mit passenden Feldnamen erzeugt.",
+ "Please open it via Layer → Data Source Manager (Ctrl + L).": "Bitte über Layer → Datenquellenverwaltung (Strg + L) öffnen.",
+ "This action is not available in this QGIS version.": "Diese Aktion ist in dieser QGIS-Version nicht verfügbar.",
+ "Invalid helper entry in the tour file (details in the log).": "Ungültiger Hilfsknopf in der Tour-Datei (Details im Protokoll).",
+ "The plugin “{}” is not active (Plugins → Manage and Install Plugins).": "Das Plugin „{}“ ist nicht aktiv (Erweiterungen → Erweiterungen verwalten und installieren).",
+ "The plugin “{}” does not offer the action “{}”.": "Das Plugin „{}“ bietet die Aktion „{}“ nicht an.",
+ "The action of the plugin “{}” failed (details in the log).": "Die Aktion des Plugins „{}“ ist fehlgeschlagen (Details im Protokoll)."
 }

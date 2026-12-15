@@ -54,7 +54,7 @@ from qgis.PyQt.QtWidgets import (
     QWidget,
 )
 
-from .compat import WARNING, log
+from .compat import WARNING, find_action, log
 
 DISPLAY_ROLE = Qt.ItemDataRole.DisplayRole
 TOOLTIP_ROLE = Qt.ItemDataRole.ToolTipRole
@@ -180,13 +180,7 @@ class TargetResolver:
                 log("Target {} could not be prepared: {}".format(spec, e), WARNING)
 
     def action(self, name):
-        attr = getattr(self.iface, name, None)
-        if callable(attr):
-            try:
-                return attr()
-            except Exception:
-                return None
-        return None
+        return find_action(self.iface, name)
 
     def find_window(self, ident):
         """Visible window by class name (including base classes) or objectName."""
