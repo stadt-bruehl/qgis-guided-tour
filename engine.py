@@ -14,6 +14,7 @@ from .watchers import CompletionWatcher
 
 MODE_FULL = "full"
 MODE_TOPIC = "topic"
+ADVANCE_DELAY = 1800  # ms between “task done” and the next step
 
 
 class TourEngine(QObject):
@@ -48,6 +49,10 @@ class TourEngine(QObject):
         self._retry_timer = QTimer(self)
         self._retry_timer.setSingleShot(True)
         self._retry_timer.timeout.connect(self._highlight_current)
+        self._advance_timer = QTimer(self)
+        self._advance_timer.setSingleShot(True)
+        self._advance_timer.setInterval(ADVANCE_DELAY)
+        self._advance_timer.timeout.connect(self.next)
         self._track_timer = QTimer(self)
         self._track_timer.setInterval(600)
         self._track_timer.timeout.connect(self._track)
@@ -81,6 +86,8 @@ class TourEngine(QObject):
     def set_auto_advance(self, enabled):
         self.auto_advance = bool(enabled)
         set_value("auto_advance", bool(enabled))
+        if not enabled:
+            self._advance_timer.stop()
 
     # ------------------------------------------------------------ control
     def start_full(self, resume=True):
@@ -144,6 +151,7 @@ class TourEngine(QObject):
 
     def _reset(self):
         self.watcher.stop()
+        self._advance_timer.stop()
         self._retry_timer.stop()
         self._track_timer.stop()
         self.overlay.set_target(None)
@@ -168,6 +176,7 @@ class TourEngine(QObject):
     # ------------------------------------------------------------ internal
     def _activate(self, index):
         self.watcher.stop()
+        self._advance_timer.stop()
         self._track_timer.stop()
         self.overlay.set_target(None)
         self._index = index
@@ -178,8 +187,17 @@ class TourEngine(QObject):
         if step.complete_on and self.progress.is_done(step.id):
             status = "done"  # no watcher: polling watchers would fire at once and trigger auto-advance
         elif step.complete_on:
-            self._watching = self.watcher.start(step.complete_on, lambda sid=step.id: self._on_completed(sid))
-            status = "waiting" if self._watching else "info"
+            self._watching = self.watcher.start(step.complete_on, lambda sid=step.id: self._on_completed(sid),
+                                                lambda sid=step.id: self._on_watch_failed(sid))
+            if self.watcher.already_done:
+                # e.g. the panel is open already: done, but leave the user time to read
+                self.watcher.stop()
+                self._watching = False
+                self.progress.mark(step.id)
+                self.progressChanged.emit()
+                status = "done"
+            else:
+                status = "waiting" if self._watching else "info"
         else:
             status = "info"
         self.stepStatusChanged.emit(step.id, status)
@@ -245,9 +263,11 @@ class TourEngine(QObject):
         self.stepStatusChanged.emit(step_id, "done")
         self.progressChanged.emit()
         if self.auto_advance:
-            QTimer.singleShot(1800, lambda sid=step_id: self._auto_next(sid))
+            self._advance_timer.start()
 
-    def _auto_next(self, step_id):
+    def _on_watch_failed(self, step_id):
+        """The task cannot be detected: treat the step like one without detection."""
         step = self.current_step
         if step is not None and step.id == step_id:
-            self.next()
+            self._watching = False
+            self.stepStatusChanged.emit(step_id, "info")

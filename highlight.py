@@ -160,7 +160,7 @@ class SpotlightOverlay(QWidget):
         size = font.pointSizeF() if font.pointSizeF() > 0 else 9.0
         font.setPointSizeF(size * self._font_scale)
         fm = QFontMetrics(font)
-        text = self._label
+        text = fm.elidedText(self._label, Qt.TextElideMode.ElideRight, max(40, self.width() - 32))
         w = fm.horizontalAdvance(text) + 24
         h = fm.height() + 12
         bounds = QRectF(self.rect())

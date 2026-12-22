@@ -442,9 +442,11 @@
               "type": "item",
               "in_dock": "Browser",
               "texts": [
-                "XYZ Tiles"
+                "XYZ Tiles",
+                "XYZ-Kacheln"
               ],
-              "depth": 1
+              "depth": 1,
+              "scroll_to": true
             },
             {
               "type": "dock",
@@ -700,7 +702,7 @@
         {
           "id": "navigation.lesezeichen",
           "title": "Previous view and bookmarks",
-          "text": "<p>As in a web browser there are <b>Back</b> and <b>Forward</b> for map views (<i>Map Navigation</i> toolbar).</p><p>Views you need often can be saved as <b>spatial bookmarks</b> (<b>Ctrl + B</b>).</p>",
+          "text": "<p>As in a web browser there are <b>Zoom Last</b> and <b>Zoom Next</b> for map views (<i>Map Navigation</i> toolbar).</p><p>Views you need often can be saved as <b>spatial bookmarks</b> (<b>Ctrl + B</b>).</p>",
           "targets": [
             {
               "type": "action",
@@ -1163,6 +1165,7 @@
               "name": "QComboBox",
               "texts": [
                 "Keine Beschriftungen",
+                "Keine Beschriftung",
                 "Einzelne Beschriftungen",
                 "No Labels",
                 "Single Labels"
@@ -1700,7 +1703,8 @@
                 "Puffer",
                 "Buffer"
               ],
-              "depth": 4
+              "depth": 4,
+              "scroll_to": true
             },
             {
               "type": "dock",
@@ -1792,7 +1796,7 @@
         {
           "id": "verarbeitung.historie",
           "title": "Batch processing and history",
-          "text": "<p>Every tool can also be run as a <b>batch process</b> for many files at once (button at the bottom left of the tool dialog).</p><p>Under <i>Processing → History</i> you find all previous runs including their parameters. With the <b>Modeler</b> you chain several tools into your own workflows.</p>",
+          "text": "<p>Every tool can also be run as a <b>batch process</b> for many files at once (button at the bottom left of the tool dialog).</p><p>Under <i>Processing → History</i> you find all previous runs including their parameters. With the <b>Model Designer</b> you chain several tools into your own workflows.</p>",
           "targets": [
             {
               "type": "menu",
@@ -2183,6 +2187,7 @@
               "window": "QgsLayoutDesignerDialog",
               "texts": [
                 "Maßstabsleiste hinzufügen",
+                "Maßstab hinzufügen",
                 "Add Scale Bar"
               ]
             },

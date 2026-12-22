@@ -27,6 +27,7 @@ from . import helpers
 from .translate import tr
 
 PANEL_WIDTH = 360
+PANEL_WIDTH_MAX = 560
 
 STYLE = """
 QFrame#tourCompanion, QFrame#tourCompanion QWidget {{ font-size: {pt:.1f}pt; }}
@@ -48,7 +49,6 @@ class CompanionPanel(QFrame):
         self.setWindowTitle(tr("Guided Tour"))
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, False)
         self.companion = companion
-        self.setFixedWidth(PANEL_WIDTH)
 
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 6)
@@ -122,7 +122,22 @@ class CompanionPanel(QFrame):
     def _toggle_text(self, expanded):
         self.text.setVisible(expanded)
         self.btn_toggle.setArrowType(Qt.ArrowType.DownArrow if expanded else Qt.ArrowType.RightArrow)
-        self.adjustSize()
+        self.fit()
+
+    def fit(self):
+        """Size the window so that neither wrapped texts nor buttons are cut off. adjustSize() does
+        not do it: it ignores that wrapped labels need more height at a given width."""
+        lay = self.layout()
+        for widget in self.findChildren(QWidget):
+            if widget.layout() is not None:
+                widget.layout().invalidate()
+        lay.invalidate()
+        width = min(PANEL_WIDTH_MAX, max(PANEL_WIDTH, lay.totalMinimumSize().width()))
+        self.setFixedWidth(width)
+        height = lay.totalHeightForWidth(width) if lay.hasHeightForWidth() else lay.totalSizeHint().height()
+        screen = self.screen() if hasattr(self, "screen") else None
+        screen = screen or QApplication.primaryScreen()
+        self.resize(width, min(height, screen.availableGeometry().height() - 40))
 
     def apply_font_scale(self, scale):
         base = QApplication.font().pointSizeF()
@@ -154,7 +169,9 @@ class CompanionPanel(QFrame):
             btn.setAutoDefault(False)
             btn.clicked.connect(lambda checked=False, n=name: self.companion.engine.run_helper(n))
             self.helper_box.addWidget(btn)
-        self.adjustSize()
+        self.fit()
+        # once more when Qt has processed the changed texts and buttons: only then all sizes are known
+        QTimer.singleShot(0, self.fit)
 
     def set_status(self, status):
         if status == "waiting":
@@ -179,8 +196,7 @@ class ModalCompanion(QObject):
         self._step_args = None
         self._timer = QTimer(self)
         self._timer.setInterval(300)
-        self._timer.timeout.connect(self._tick)
-        self._timer.start()
+        self._timer.timeout.connect(self._tick)  # runs only during a tour, see _on_step
         engine.stepChanged.connect(self._on_step)
         dock.fontScaleChanged.connect(self._on_font_scale)
         engine.stepStatusChanged.connect(self._on_status)
@@ -217,7 +233,7 @@ class ModalCompanion(QObject):
         self._panel.apply_font_scale(self.dock.font_scale)
         if self._step_args is not None:
             self._panel.show_step(*self._step_args, self._status)
-        self._panel.adjustSize()
+        self._panel.fit()
         self._place()
         self._panel.show()
         self._panel.raise_()
@@ -235,16 +251,14 @@ class ModalCompanion(QObject):
         frame = host.frameGeometry()
         screen = host.screen().availableGeometry() if hasattr(host, "screen") and host.screen() else \
             QApplication.primaryScreen().availableGeometry()
-        size = panel.sizeHint()
-        h = min(size.height(), screen.height() - 40)
-        panel.resize(PANEL_WIDTH, h)
+        w, h = panel.width(), panel.height()
         y = max(screen.top() + 10, min(frame.top(), screen.bottom() - h - 10))
-        if frame.right() + 12 + PANEL_WIDTH <= screen.right():
+        if frame.right() + 12 + w <= screen.right():
             pos = QPoint(frame.right() + 12, y)
-        elif frame.left() - 12 - PANEL_WIDTH >= screen.left():
-            pos = QPoint(frame.left() - 12 - PANEL_WIDTH, y)
+        elif frame.left() - 12 - w >= screen.left():
+            pos = QPoint(frame.left() - 12 - w, y)
         else:
-            pos = QPoint(frame.right() - PANEL_WIDTH - 20, frame.top() + 40)
+            pos = QPoint(frame.right() - w - 20, frame.top() + 40)
         panel.move(pos)
 
     # ------------------------------------------------------------ engine signals
@@ -252,10 +266,13 @@ class ModalCompanion(QObject):
         topic = self.engine.content.topic(step.topic_id)
         self._step_args = (step, index, count, self.engine.mode == "full", topic.title if topic else "")
         self._status = ""
+        if not self._timer.isActive():
+            self._timer.start()
         if self._alive(self._panel):
             self._panel.show_step(*self._step_args, self._status)
 
     def _on_tour_end(self):
+        self._timer.stop()
         self._step_args = None
         self._status = ""
         self._detach()
@@ -263,7 +280,7 @@ class ModalCompanion(QObject):
     def _on_font_scale(self, scale):
         if self._alive(self._panel):
             self._panel.apply_font_scale(scale)
-            self._panel.adjustSize()
+            self._panel.fit()
 
     def _on_status(self, step_id, status):
         step = self.engine.current_step

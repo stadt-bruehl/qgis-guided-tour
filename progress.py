@@ -30,9 +30,11 @@ class Progress:
     def __init__(self):
         raw = QgsSettings().value(PREFIX + self.KEY, "")
         try:
-            self._done = set(json.loads(raw)) if raw else set()
+            stored = json.loads(raw) if raw else []
         except (TypeError, ValueError):
-            self._done = set()
+            stored = []
+        # tolerate damaged settings: anything but a list of step IDs is ignored
+        self._done = {s for s in stored if isinstance(s, str)} if isinstance(stored, list) else set()
 
     def _save(self):
         set_value(self.KEY, json.dumps(sorted(self._done)))

@@ -32,6 +32,9 @@ jobs:
             exit 1
           fi
 
+      - name: Check tour files, metadata and translations
+        run: python3 tests/run_tests.py content
+
       - name: Build ZIP
         run: |
           git archive --format=zip --prefix="${PLUGIN_DIR}/" \

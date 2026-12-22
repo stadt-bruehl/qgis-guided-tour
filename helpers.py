@@ -19,6 +19,7 @@ import inspect
 
 from qgis.core import (
     QgsCoordinateTransform,
+    QgsCsException,
     QgsFeature,
     QgsGeometry,
     QgsPointXY,
@@ -73,7 +74,13 @@ def _existing(tag_value):
 def _zoom_to(iface, layer, factor=1.3):
     canvas = iface.mapCanvas()
     xform = QgsCoordinateTransform(layer.crs(), canvas.mapSettings().destinationCrs(), QgsProject.instance())
-    extent = xform.transformBoundingBox(layer.extent())
+    try:
+        extent = xform.transformBoundingBox(layer.extent())
+    except QgsCsException as e:  # project CRS does not cover the layer: the layer is there, just do not zoom
+        log("Zoom to layer {} not possible: {}".format(layer.name(), e), WARNING)
+        return
+    if extent.isEmpty() or not extent.isFinite():
+        return
     extent.scale(factor)
     canvas.setExtent(extent)
     canvas.refresh()
@@ -121,7 +128,7 @@ def _create_sample_layer(language):
 
 def load_sample_points(iface, language="de"):
     """Sample layer whose names match the language of the loaded tour (``de`` or ``en``)."""
-    language = language if language in _SAMPLE_TEXT else "de"
+    language = language if language in _SAMPLE_TEXT else "en"
     layer = _existing("sample")
     if layer is not None and not all(n in layer.fields().names() for n in _sample_fields(language)):
         # Left over from a tour in another language (e.g. saved in the project): keep the user's
@@ -163,11 +170,14 @@ def open_layout(iface):
 
 
 def open_buffer(iface):
-    try:
-        import processing
-    except ImportError:
+    from qgis.utils import plugins
+
+    # the module can also be imported while the plugin is switched off, so ask for the plugin
+    if "processing" not in plugins:
         _message(iface, tr("The Processing plugin is not active (Plugins → Processing)."), WARNING)
         return
+    import processing
+
     params = {}
     sample = _existing("sample")
     if sample is not None:
@@ -183,7 +193,7 @@ def _work_layer(iface):
     layer = _existing("sample")
     if layer is None:
         active = iface.activeLayer()
-        if active is not None and hasattr(active, "subsetString"):
+        if isinstance(active, QgsVectorLayer):  # raster layers have a subsetString() as well
             layer = active
     if layer is None:
         _message(iface, tr("Please select a vector layer in the Layers panel first "
@@ -205,6 +215,9 @@ def open_filter(iface):
     layer = _work_layer(iface)
     if layer is None:
         return
+    if layer.isEditable():
+        _message(iface, tr("The layer is in edit mode and cannot be filtered – please finish editing first."), WARNING)
+        return
     from qgis.gui import QgsQueryBuilder
     from qgis.PyQt.QtCore import Qt
 
@@ -222,10 +235,18 @@ def _deleted(obj):
 
 def clear_filters(iface):
     n = 0
+    editing = False
     for layer in QgsProject.instance().mapLayers().values():
-        if hasattr(layer, "subsetString") and layer.subsetString().strip():
-            layer.setSubsetString("")
+        if not isinstance(layer, QgsVectorLayer) or not layer.subsetString().strip():
+            continue
+        if layer.isEditable():  # QGIS refuses to change the filter in edit mode
+            editing = True
+        elif layer.setSubsetString(""):
             n += 1
+    if editing:
+        _message(iface, tr("{} filter(s) removed. Layers in edit mode keep their filter – "
+                           "please finish editing first.").format(n), WARNING)
+        return
     _message(iface, tr("{} filter(s) removed.").format(n) if n else tr("No filter is currently set."))
 
 
@@ -277,6 +298,7 @@ def enable_labels(iface):
     layer.setLabeling(QgsVectorLayerSimpleLabeling(settings))
     layer.setLabelsEnabled(True)
     layer.triggerRepaint()
+    layer.emitStyleChanged()  # an open Layer Styling panel would keep showing (and apply) “No Labels”
     _message(iface, tr("Labeling enabled with field “{}”.").format(field), SUCCESS)
 
 

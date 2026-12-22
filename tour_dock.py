@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """The dock widget: topic overview, search and step display."""
 
+import math
+
 from qgis.core import QgsSettings
 from qgis.gui import QgsDockWidget
 from qgis.PyQt.QtCore import QByteArray, QPointF, Qt, QTimer, pyqtSignal
@@ -88,9 +90,12 @@ class TourDock(QgsDockWidget):
         self._icon_open = _empty_icon()
 
         try:
-            self._font_scale = float(QgsSettings().value("guided_tour/font_scale", FONT_SCALE_DEFAULT))
+            scale = float(QgsSettings().value("guided_tour/font_scale", FONT_SCALE_DEFAULT))
         except (TypeError, ValueError):
-            self._font_scale = FONT_SCALE_DEFAULT
+            scale = FONT_SCALE_DEFAULT
+        if not math.isfinite(scale):
+            scale = FONT_SCALE_DEFAULT
+        self._font_scale = min(FONT_SCALE_MAX, max(FONT_SCALE_MIN, scale))
 
         self._build_ui()
         self._populate_tree()

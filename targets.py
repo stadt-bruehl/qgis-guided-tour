@@ -19,8 +19,8 @@ Supported target types (field ``type``):
 * ``window``     – the whole window given by ``window``
 * ``item``       – an entry in a list/tree with the text (or tooltip) from ``texts``
                    (e.g. "Vector" in the Data Source Manager, "XYZ Tiles" in the Browser);
-                   with ``"scroll_to": true`` the list is scrolled there if the entry
-                   is currently outside the visible area
+                   with ``"scroll_to": true`` the list is scrolled there (once per step) if
+                   the entry is currently outside the visible area
 * ``button``     – a button whose label (or tooltip) matches one of the ``texts``
 * ``tour_dock``  – the dock widget of this plugin
 
@@ -147,10 +147,18 @@ class TargetResolver:
     def __init__(self, iface, tour_dock_getter):
         self.iface = iface
         self._tour_dock = tour_dock_getter
+        self._reported = set()
+        self._scrolled = []  # item targets of the current step that were scrolled into view
 
     @property
     def main(self):
         return self.iface.mainWindow()
+
+    def _report(self, message):
+        """Log a problem once – targets are looked up again every few hundred milliseconds."""
+        if message not in self._reported:
+            self._reported.add(message)
+            log(message, WARNING)
 
     # ------------------------------------------------------------ public
     def resolve(self, specs):
@@ -164,7 +172,7 @@ class TargetResolver:
             try:
                 target = self._resolve_one(spec)
             except Exception as e:  # robust against differing QGIS versions
-                log("Target {} could not be resolved: {}".format(spec, e), WARNING)
+                self._report("Target {} could not be resolved: {}".format(spec, e))
                 target = None
             if target is not None and target.is_valid():
                 return target, i
@@ -172,12 +180,13 @@ class TargetResolver:
 
     def prepare(self, specs):
         """Show the first existing target (panel/toolbar) if necessary."""
+        self._scrolled = []
         for spec in specs or []:
             try:
                 if self._prepare_one(spec):
                     return
             except Exception as e:
-                log("Target {} could not be prepared: {}".format(spec, e), WARNING)
+                self._report("Target {} could not be prepared: {}".format(spec, e))
 
     def action(self, name):
         return find_action(self.iface, name)
@@ -274,7 +283,7 @@ class TargetResolver:
             return self._resolve_item(spec, root)
         if kind == "button":
             return self._resolve_button(spec, root)
-        log("Unknown target type: {}".format(kind), WARNING)
+        self._report("Unknown target type: {}".format(kind))
         return None
 
     @staticmethod
@@ -339,7 +348,9 @@ class TargetResolver:
         if best is None:
             return None
         _, index, view = best
-        if spec.get("scroll_to") and not view.visualRect(index).intersects(view.viewport().rect()):
+        if (spec.get("scroll_to") and spec not in self._scrolled
+                and not view.visualRect(index).intersects(view.viewport().rect())):
+            self._scrolled.append(spec)  # only once per step, so that the user can scroll away
             view.scrollTo(index)
         from qgis.PyQt.QtCore import QPersistentModelIndex
 

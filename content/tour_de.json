@@ -100,7 +100,7 @@
         {
           "id": "start.browser",
           "title": "Das Browser-Bedienfeld",
-          "text": "<p>Der <b>Browser</b> funktioniert wie ein Datei-Explorer speziell für Geodaten: Laufwerke, Ordner, Datenbanken, WMS-/WFS-Dienste und Hintergrundkarten (<i>XYZ Tiles</i>).</p><p>Einen Datensatz lädst du per <b>Doppelklick</b> oder indem du ihn in die Karte <b>ziehst</b>. Ordner, die du oft brauchst, kannst du per Rechtsklick zu den <i>Favoriten</i> hinzufügen.</p>",
+          "text": "<p>Der <b>Browser</b> funktioniert wie ein Datei-Explorer speziell für Geodaten: Laufwerke, Ordner, Datenbanken, WMS-/WFS-Dienste und Hintergrundkarten (<i>XYZ-Kacheln</i>).</p><p>Einen Datensatz lädst du per <b>Doppelklick</b> oder indem du ihn in die Karte <b>ziehst</b>. Ordner, die du oft brauchst, kannst du per Rechtsklick zu den <i>Favoriten</i> hinzufügen.</p>",
           "targets": [
             {
               "type": "dock",
@@ -432,7 +432,7 @@
         {
           "id": "daten.osm",
           "title": "Eine Hintergrundkarte laden",
-          "text": "<p>Eine Hintergrundkarte hilft bei der Orientierung. Im <b>Browser</b> findest du unter <b>XYZ Tiles</b> den Eintrag <b>OpenStreetMap</b>: Klapp <i>XYZ Tiles</i> mit dem kleinen Pfeil auf und doppelklick auf <i>OpenStreetMap</i>.</p><p>Alternativ nimmst du den Knopf unten. (Dafür brauchst du eine Internetverbindung.)</p>",
+          "text": "<p>Eine Hintergrundkarte hilft bei der Orientierung. Im <b>Browser</b> findest du unter <b>XYZ-Kacheln</b> den Eintrag <b>OpenStreetMap</b>: Klapp <i>XYZ-Kacheln</i> mit dem kleinen Pfeil auf und doppelklick auf <i>OpenStreetMap</i>.</p><p>Alternativ nimmst du den Knopf unten. (Dafür brauchst du eine Internetverbindung.)</p>",
           "targets": [
             {
               "type": "item",
@@ -445,9 +445,11 @@
               "type": "item",
               "in_dock": "Browser",
               "texts": [
-                "XYZ Tiles"
+                "XYZ Tiles",
+                "XYZ-Kacheln"
               ],
-              "depth": 1
+              "depth": 1,
+              "scroll_to": true
             },
             {
               "type": "dock",
@@ -549,7 +551,7 @@
         {
           "id": "layer.reihenfolge",
           "title": "Reihenfolge und Gruppen",
-          "text": "<p>Zieh Layer mit der Maus nach oben oder unten, um die <b>Zeichenreihenfolge</b> zu ändern. Hintergrundkarten gehören nach unten, Punkte nach oben.</p><p>Über das Symbol <i>Gruppe hinzufügen</i> (oder Rechtsklick → <i>Gruppe auswählen</i>) fasst du Layer zu <b>Gruppen</b> zusammen.</p>",
+          "text": "<p>Zieh Layer mit der Maus nach oben oder unten, um die <b>Zeichenreihenfolge</b> zu ändern. Hintergrundkarten gehören nach unten, Punkte nach oben.</p><p>Über das Symbol <i>Gruppe hinzufügen</i> (oder Rechtsklick → <i>Gewählte gruppieren</i>) fasst du Layer zu <b>Gruppen</b> zusammen.</p>",
           "targets": [
             {
               "type": "dock",
@@ -587,7 +589,7 @@
         {
           "id": "layer.eigenschaften",
           "title": "Kontextmenü und Eigenschaften",
-          "text": "<p>Ein <b>Rechtsklick</b> auf einen Layer öffnet das Kontextmenü, u.&nbsp;a. mit:</p><ul><li><i>Auf Layer zoomen</i></li><li><i>Attributtabelle öffnen</i></li><li><i>Exportieren → Objekte speichern als …</i> (z.&nbsp;B. um einen temporären Layer dauerhaft zu speichern)</li><li><i>Layer entfernen</i></li><li><i>Eigenschaften …</i></li></ul><p>Ein <b>Doppelklick</b> auf den Layer öffnet direkt die <b>Layereigenschaften</b> mit Symbolisierung, Beschriftung, Quelle, Feldern usw.</p>",
+          "text": "<p>Ein <b>Rechtsklick</b> auf einen Layer öffnet das Kontextmenü, u.&nbsp;a. mit:</p><ul><li><i>Auf Layer zoomen</i></li><li><i>Attributtabelle öffnen</i></li><li><i>Exportieren → Objekte speichern als …</i> (z.&nbsp;B. um einen temporären Layer dauerhaft zu speichern)</li><li><i>Layer löschen …</i></li><li><i>Eigenschaften …</i></li></ul><p>Ein <b>Doppelklick</b> auf den Layer öffnet direkt die <b>Layereigenschaften</b> mit Symbolisierung, Beschriftung, Quelle, Feldern usw.</p>",
           "targets": [
             {
               "type": "dock",
@@ -705,7 +707,7 @@
         {
           "id": "navigation.lesezeichen",
           "title": "Vorheriger Ausschnitt und Lesezeichen",
-          "text": "<p>Wie im Webbrowser gibt es <b>Zurück</b> und <b>Vor</b> für Kartenausschnitte (Werkzeugleiste <i>Kartennavigation</i>).</p><p>Ausschnitte, die du öfter brauchst, speicherst du als <b>räumliche Lesezeichen</b> (<b>Strg + B</b>).</p>",
+          "text": "<p>Wie im Webbrowser gibt es <b>Zoom zurück</b> und <b>Zoom vor</b> für Kartenausschnitte (<i>Kartennavigationswerkzeugleiste</i>).</p><p>Ausschnitte, die du öfter brauchst, speicherst du als <b>räumliche Lesezeichen</b> (<b>Strg + B</b>).</p>",
           "targets": [
             {
               "type": "action",
@@ -785,7 +787,7 @@
         {
           "id": "abfragen.auswahl",
           "title": "Objekte auswählen",
-          "text": "<p>Ausgewählte Objekte werden gelb dargestellt. Viele Werkzeuge (Exportieren, Verarbeitung) können sich auf die Auswahl beschränken.</p><ul><li>Klicken oder Rechteck aufziehen = neue Auswahl</li><li><b>Umschalt</b> = zur Auswahl hinzufügen</li><li><b>Strg</b> = aus der Auswahl entfernen</li></ul><p>Über den kleinen Pfeil am Symbol gibt es weitere Auswahlformen (Polygon, Freihand, Radius) und daneben <i>Auswahl per Ausdruck</i>.</p>",
+          "text": "<p>Ausgewählte Objekte werden gelb dargestellt. Viele Werkzeuge (Exportieren, Verarbeitung) können sich auf die Auswahl beschränken.</p><ul><li>Klicken oder Rechteck aufziehen = neue Auswahl</li><li><b>Umschalt</b> = zur Auswahl hinzufügen</li><li><b>Strg</b> = aus der Auswahl entfernen</li></ul><p>Über den kleinen Pfeil am Symbol gibt es weitere Auswahlformen (Polygon, Freihand, Radius) und daneben <i>Objekte nach Ausdruck wählen</i>.</p>",
           "targets": [
             {
               "type": "action",
@@ -1042,7 +1044,7 @@
         {
           "id": "filter.tabelle",
           "title": "Filter in der Attributtabelle",
-          "text": "<p>Auch die <b>Attributtabelle</b> kann filtern – unten links: <i>Alle Objekte anzeigen</i> → z.&nbsp;B. <i>Ausgewählte Objekte anzeigen</i> oder <i>Erweiterter Filter (Ausdruck)</i>.</p><p>Wichtig: Das betrifft <b>nur die Tabellenansicht</b>. Karte und Analysen sehen weiterhin alle Objekte. Wenn du Objekte per Ausdruck auswählen willst, nimm <b>Objekte über Ausdruck wählen</b> (Symbol mit ε).</p>",
+          "text": "<p>Auch die <b>Attributtabelle</b> kann filtern – unten links: <i>Alle Objekte anzeigen</i> → z.&nbsp;B. <i>Gewählte Objekte anzeigen</i> oder <i>Fortgeschrittener Filter (Ausdruck)</i>.</p><p>Wichtig: Das betrifft <b>nur die Tabellenansicht</b>. Karte und Analysen sehen weiterhin alle Objekte. Wenn du Objekte per Ausdruck auswählen willst, nimm <b>Objekte nach Ausdruck wählen</b> (Symbol mit ε).</p>",
           "targets": [
             {
               "type": "action",
@@ -1098,7 +1100,7 @@
         {
           "id": "darstellung.kategorisiert",
           "title": "Nach Attribut einfärben",
-          "text": "<p>Oben im Bedienfeld wählst du die Art der Darstellung:</p><ul><li><b>Einzelsymbol</b> – alle Objekte gleich</li><li><b>Kategorisiert</b> – eine Farbe je Wert (z.&nbsp;B. Feld <i>typ</i>)</li><li><b>Abgestuft</b> – Farbverlauf/Größen nach Zahlenwerten (z.&nbsp;B. <i>einwohner</i>)</li><li><b>Regelbasiert</b> – eigene Regeln mit Ausdrücken</li></ul><p>Probier mal <i>Kategorisiert</i> mit dem Feld <i>typ</i> und klick auf <b>Klassifizieren</b>.</p>",
+          "text": "<p>Oben im Bedienfeld wählst du die Art der Darstellung:</p><ul><li><b>Einzelsymbol</b> – alle Objekte gleich</li><li><b>Kategorisiert</b> – eine Farbe je Wert (z.&nbsp;B. Feld <i>typ</i>)</li><li><b>Abgestuft</b> – Farbverlauf/Größen nach Zahlenwerten (z.&nbsp;B. <i>einwohner</i>)</li><li><b>Regelbasierend</b> – eigene Regeln mit Ausdrücken</li></ul><p>Probier mal <i>Kategorisiert</i> mit dem Feld <i>typ</i> und klick auf <b>Klassifizieren</b>.</p>",
           "targets": [
             {
               "type": "dock",
@@ -1164,7 +1166,7 @@
         {
           "id": "beschriftung.einschalten",
           "title": "Beschriftung einschalten",
-          "text": "<p>Oben im Reiter steht zunächst <i>Keine Beschriftungen</i>. Stell auf <b>Einzelne Beschriftungen</b> um und wähl bei <b>Wert</b> das Feld, dessen Inhalt angezeigt werden soll – bei den Beispielstädten <i>name</i>.</p><p>Die Karte zeigt die Beschriftungen sofort an.</p>",
+          "text": "<p>Oben im Reiter steht zunächst <i>Keine Beschriftung</i>. Stell auf <b>Einzelne Beschriftungen</b> um und wähl bei <b>Wert</b> das Feld, dessen Inhalt angezeigt werden soll – bei den Beispielstädten <i>name</i>.</p><p>Die Karte zeigt die Beschriftungen sofort an.</p>",
           "targets": [
             {
               "type": "class",
@@ -1172,6 +1174,7 @@
               "name": "QComboBox",
               "texts": [
                 "Keine Beschriftungen",
+                "Keine Beschriftung",
                 "Einzelne Beschriftungen",
                 "No Labels",
                 "Single Labels"
@@ -1223,7 +1226,7 @@
         {
           "id": "beschriftung.puffer",
           "title": "Puffer und Platzierung",
-          "text": "<p>Darunter gibt es weitere Unterreiter. Die wichtigsten:</p><ul><li><b>Puffer</b> – heller Rand um die Schrift (z.&nbsp;B. 1&nbsp;mm weiß). Macht Beschriftungen auf Luftbildern und Hintergrundkarten gut lesbar.</li><li><b>Hintergrund</b> – Kasten oder Form hinter dem Text</li><li><b>Platzierung</b> – bei Punkten z.&nbsp;B. <i>Um Punkt herum</i> oder mit Versatz; bei Linien entlang der Linie; bei Polygonen innen/horizontal</li><li><b>Darstellung</b> – nur in bestimmten Maßstäben anzeigen, Überlappungen erlauben</li></ul>",
+          "text": "<p>Darunter gibt es weitere Unterreiter. Die wichtigsten:</p><ul><li><b>Puffer</b> – heller Rand um die Schrift (z.&nbsp;B. 1&nbsp;mm weiß). Macht Beschriftungen auf Luftbildern und Hintergrundkarten gut lesbar.</li><li><b>Hintergrund</b> – Kasten oder Form hinter dem Text</li><li><b>Platzierung</b> – bei Punkten z.&nbsp;B. <i>Um Punkt</i> oder mit Versatz; bei Linien entlang der Linie; bei Polygonen innen/horizontal</li><li><b>Darstellung</b> – nur in bestimmten Maßstäben anzeigen, Überlappungen erlauben</li></ul>",
           "targets": [
             {
               "type": "dock",
@@ -1259,7 +1262,7 @@
         {
           "id": "beschriftung.werkzeuge",
           "title": "Beschriftungen von Hand verschieben",
-          "text": "<p>Die Werkzeugleiste <b>Beschriftung</b> enthält Werkzeuge, um einzelne Beschriftungen von Hand zu <b>verschieben</b>, zu <b>drehen</b>, <b>auszublenden</b> oder einzeln zu ändern – praktisch, wenn die automatische Platzierung nicht passt.</p><p>QGIS speichert diese Änderungen im <i>Hilfsdatenspeicher</i> des Projekts; deine Daten bleiben unverändert.</p>",
+          "text": "<p>Die Werkzeugleiste <b>Beschriftung</b> enthält Werkzeuge, um einzelne Beschriftungen von Hand zu <b>verschieben</b>, zu <b>drehen</b>, <b>auszublenden</b> oder einzeln zu ändern – praktisch, wenn die automatische Platzierung nicht passt.</p><p>QGIS speichert diese Änderungen im <i>Hilfsspeicher</i> des Projekts; deine Daten bleiben unverändert.</p>",
           "targets": [
             {
               "type": "toolbar",
@@ -1490,7 +1493,7 @@
         {
           "id": "eigene.shp",
           "title": "Neuen Shapefile-Layer anlegen",
-          "text": "<p>Für ein Shapefile: <i>Layer → Layer erstellen → <b>Neuer Shapedatei-Layer …</b></i>. Der Dialog ist ähnlich aufgebaut:</p><ul><li><b>Dateiname</b> über <b>…</b> wählen</li><li><b>Dateikodierung</b>: <i>UTF-8</i>, damit Umlaute richtig gespeichert werden</li><li><b>Geometrietyp</b> und <b>KBS</b> wie beim GeoPackage</li><li><b>Felder</b>: Namen höchstens <b>10 Zeichen</b> lang!</li></ul>",
+          "text": "<p>Für ein Shapefile: <i>Layer → Layer erstellen → <b>Neuer Shapefile-Layer …</b></i>. Der Dialog ist ähnlich aufgebaut:</p><ul><li><b>Dateiname</b> über <b>…</b> wählen</li><li><b>Dateikodierung</b>: <i>UTF-8</i>, damit Umlaute richtig gespeichert werden</li><li><b>Geometrietyp</b> und <b>KBS</b> wie beim GeoPackage</li><li><b>Felder</b>: Namen höchstens <b>10 Zeichen</b> lang!</li></ul>",
           "targets": [
             {
               "type": "class",
@@ -1527,7 +1530,7 @@
         {
           "id": "eigene.weiter",
           "title": "Daten in den neuen Layer zeichnen",
-          "text": "<p>Der neue Layer ist leer. Markier ihn im Layer-Bedienfeld, schalte den <b>Bearbeitungsmodus</b> ein und zeichne deine Objekte – wie genau, zeigt dir das nächste Thema <i>Daten bearbeiten</i>.</p><p>Tipp: Für schnelle Skizzen gibt es auch <i>Layer → Layer erstellen → Neuer temporärer Layer</i>. Der liegt nur im Arbeitsspeicher und lässt sich später exportieren.</p>",
+          "text": "<p>Der neue Layer ist leer. Markier ihn im Layer-Bedienfeld, schalte den <b>Bearbeitungsmodus</b> ein und zeichne deine Objekte – wie genau, zeigt dir das nächste Thema <i>Daten bearbeiten</i>.</p><p>Tipp: Für schnelle Skizzen gibt es auch <i>Layer → Layer erstellen → Neuer Temporärlayer …</i>. Der liegt nur im Arbeitsspeicher und lässt sich später exportieren.</p>",
           "targets": [
             {
               "type": "action",
@@ -1714,7 +1717,8 @@
                 "Puffer",
                 "Buffer"
               ],
-              "depth": 4
+              "depth": 4,
+              "scroll_to": true
             },
             {
               "type": "dock",
@@ -1807,7 +1811,7 @@
         {
           "id": "verarbeitung.historie",
           "title": "Stapelverarbeitung und Historie",
-          "text": "<p>Jedes Werkzeug lässt sich auch als <b>Stapelprozess</b> für viele Dateien auf einmal ausführen (Knopf unten links im Werkzeugdialog).</p><p>Über <i>Verarbeitung → Historie</i> findest du alle bisherigen Aufrufe samt Parametern wieder. Mit dem <b>Modellierer</b> verknüpfst du mehrere Werkzeuge zu eigenen Arbeitsabläufen.</p>",
+          "text": "<p>Jedes Werkzeug lässt sich auch als <b>Stapelprozess</b> für viele Dateien auf einmal ausführen (Knopf unten links im Werkzeugdialog).</p><p>Über <i>Verarbeitung → Protokoll …</i> findest du alle bisherigen Aufrufe samt Parametern wieder. Mit dem <b>Modellentwurf</b> verknüpfst du mehrere Werkzeuge zu eigenen Arbeitsabläufen.</p>",
           "targets": [
             {
               "type": "menu",
@@ -1863,7 +1867,7 @@
         {
           "id": "export.format",
           "title": "Das Format wählen",
-          "text": "<p>Ganz oben wählst du das <b>Format</b>, z.&nbsp;B.:</p><ul><li><b>GeoPackage</b> – Standard für die Weiterarbeit in QGIS</li><li><b>ESRI Shapefile</b> – für ArcGIS und ältere Programme</li><li><b>GeoJSON</b> – für Webkarten</li><li><b>Keyhole Markup Language (KML)</b> – für Google Earth</li><li><b>AutoCAD DXF</b> – für CAD</li><li><b>Kommagetrennte Werte (CSV)</b> und <b>MS Office Open XML (XLSX)</b> – für Tabellenkalkulation</li></ul>",
+          "text": "<p>Ganz oben wählst du das <b>Format</b>, z.&nbsp;B.:</p><ul><li><b>GeoPackage</b> – Standard für die Weiterarbeit in QGIS</li><li><b>ESRI Shapefile</b> – für ArcGIS und ältere Programme</li><li><b>GeoJSON</b> – für Webkarten</li><li><b>Keyhole Markup Language (KML)</b> – für Google Earth</li><li><b>AutoCAD DXF</b> – für CAD</li><li><b>Komma-getrennte Werte (CSV)</b> und <b>MS Office Open XML Tabelle (XLSX)</b> – für Tabellenkalkulation</li></ul>",
           "targets": [
             {
               "type": "object",
@@ -1934,7 +1938,7 @@
         {
           "id": "export.optionen",
           "title": "Nur Auswahl, Felder, zur Karte hinzufügen",
-          "text": "<p>Nützliche Optionen im Dialog:</p><ul><li><b>Nur gewählte Objekte speichern</b> – exportiert nur die gelb ausgewählten Objekte</li><li><b>Felder zum Exportieren auswählen</b> – unnötige Spalten weglassen</li><li><b>Gespeicherte Datei zur Karte hinzufügen</b> – lädt das Ergebnis direkt als neuen Layer</li></ul><p>Ein gesetzter <b>Filter</b> wird übrigens berücksichtigt – exportiert wird nur, was der Filter übrig lässt.</p>",
+          "text": "<p>Nützliche Optionen im Dialog:</p><ul><li><b>Nur gewählte Objekte speichern</b> – exportiert nur die gelb ausgewählten Objekte</li><li><b>Felder zum Export und deren Exportoptionen wählen</b> – unnötige Spalten weglassen</li><li><b>Gespeicherte Datei zur Karte hinzufügen</b> – lädt das Ergebnis direkt als neuen Layer</li></ul><p>Ein gesetzter <b>Filter</b> wird übrigens berücksichtigt – exportiert wird nur, was der Filter übrig lässt.</p>",
           "targets": [
             {
               "type": "button",
@@ -1971,7 +1975,7 @@
         {
           "id": "export.temporaer",
           "title": "Temporäre Layer dauerhaft speichern",
-          "text": "<p>Temporäre Layer (Chip-Symbol im Layer-Bedienfeld) gehen beim Schließen von QGIS verloren. Ein Klick auf das <b>Chip-Symbol</b> öffnet direkt den Dialog <i>Temporären Layer dauerhaft speichern</i> – das Ergebnis ersetzt den temporären Layer im Projekt.</p>",
+          "text": "<p>Temporäre Layer (Chip-Symbol im Layer-Bedienfeld) gehen beim Schließen von QGIS verloren. Ein Klick auf das <b>Chip-Symbol</b> öffnet direkt den Dialog <i>Temporärlayer speichern</i> – das Ergebnis ersetzt den temporären Layer im Projekt.</p>",
           "targets": [
             {
               "type": "dock",
@@ -1989,7 +1993,7 @@
         {
           "id": "export.karte",
           "title": "Die Karte als Bild oder PDF exportieren",
-          "text": "<p>Für einen schnellen Screenshot der Kartenansicht: <i>Projekt → Importieren/Exportieren → <b>Karte als Bild exportieren …</b></i> bzw. <i>Karte als PDF exportieren …</i> – mit wählbarer Auflösung und Maßstab.</p><p>Für eine richtige Karte mit Legende, Maßstabsleiste und Titel nimmst du ein <b>Drucklayout</b> – siehe Thema <i>Karten drucken und exportieren</i>.</p>",
+          "text": "<p>Für einen schnellen Screenshot der Kartenansicht: <i>Projekt → Import/Export → <b>Karte als Bild speichern …</b></i> bzw. <i>Karte als PDF exportieren …</i> – mit wählbarer Auflösung und Maßstab.</p><p>Für eine richtige Karte mit Legende, Maßstabsleiste und Titel nimmst du ein <b>Drucklayout</b> – siehe Thema <i>Karten drucken und exportieren</i>.</p>",
           "targets": [
             {
               "type": "menu",
@@ -2124,7 +2128,7 @@
         {
           "id": "layout.eigenschaften",
           "title": "Elementeigenschaften",
-          "text": "<p>Rechts im Bedienfeld <b>Elementeigenschaften</b> passt du das gerade ausgewählte Element an. Bei der Karte z.&nbsp;B.:</p><ul><li><b>Maßstab</b> – fest einstellen, z.&nbsp;B. 1:50000</li><li><i>Ausdehnung auf Kartenansicht setzen</i> – übernimmt den Ausschnitt aus dem Hauptfenster</li><li><b>Gitter</b> – Koordinatengitter am Rand</li><li><b>Rahmen</b> und <b>Hintergrund</b></li></ul>",
+          "text": "<p>Rechts im Bedienfeld <b>Elementeigenschaften</b> passt du das gerade ausgewählte Element an. Bei der Karte z.&nbsp;B.:</p><ul><li><b>Maßstab</b> – fest einstellen, z.&nbsp;B. 1:50000</li><li><i>Auf Kartenausdehnung der Hauptkarte setzen</i> – übernimmt den Ausschnitt aus dem Hauptfenster</li><li><b>Gitter</b> – Koordinatengitter am Rand</li><li><b>Rahmen</b> und <b>Hintergrund</b></li></ul>",
           "targets": [
             {
               "type": "dock",
@@ -2202,6 +2206,7 @@
               "window": "QgsLayoutDesignerDialog",
               "texts": [
                 "Maßstabsleiste hinzufügen",
+                "Maßstab hinzufügen",
                 "Add Scale Bar"
               ]
             },
