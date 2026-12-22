@@ -1,4 +1,4 @@
-# Guided Tour – QGIS plugin (0.0.3)
+# Guided Tour – QGIS plugin (0.0.4)
 
 Interactive introduction to the QGIS user interface as a dock widget. UI elements are
 highlighted directly in the QGIS window (spotlight with an orange frame) – also in dialogs
@@ -6,7 +6,9 @@ such as the Data Source Manager, the Processing dialog and the layout window. Sm
 are detected automatically, and all topics remain available as a reference after the tour
 (search + double-click on a topic/step).
 
-The tour content is available in German (`content/tour_de.json`) and English (`content/tour_en.json`); the tour uses the same language as the user interface (see *Translations* below), with German as the fallback.
+The tour content is available in German (`content/tour_de.json`) and English (`content/tour_en.json`); the tour uses the same language as the user interface (see *Translations* below), with English as the fallback for all languages other than German.
+
+Supported QGIS versions: 3.40 to 3.44 (tested with 3.40 and 3.44, Qt 5). QGIS 4 is not supported yet.
 
 ## Installation from a ZIP file
 
@@ -16,7 +18,7 @@ Download `guided_tour-<version>.zip` from the
 experimental, so enable *Show also experimental plugins* in the settings if it does not appear.
 
 Releases are built by a GitHub Actions workflow when a tag `v<version>` is pushed
-(for example `v0.0.3`; the tag must match `version` in `metadata.txt`).
+(for example `v0.0.4`; the tag must match `version` in `metadata.txt`).
 
 ## Installation for development
 
@@ -56,7 +58,7 @@ Additional languages: put a `tour_<language>.json` next to it (selected via the 
 targets and tasks identical across languages – **except** for texts that name fields or values of the sample
 layer (e.g. the `filter.felder` target matches the field `typ` in German and `type` in English). These names
 come from `_SAMPLE_TEXT` in `helpers.py`: add an entry for the new language there and use its field names in
-the tour texts and targets. Languages without an entry get the German sample data.
+the tour texts and targets. Languages without an entry get the English sample data.
 
 ### Targets in dialogs and other windows
 
@@ -83,6 +85,27 @@ language. English is the source language; German is included. Tour content has i
 - Run `python3 tools/build_translations.py` (needs Qt's `lrelease`) to write
   `i18n/guided_tour_<lang>.ts` and compile `i18n/guided_tour_<lang>.qm`. Commit both files.
 - A new language: add `tools/translations/<lang>.json` and run the script.
+
+## Tests
+
+```
+python3 tests/run_tests.py                 # everything, about a minute
+python3 tests/run_tests.py content         # static checks only, no QGIS needed
+python3 tests/run_tests.py engine helpers  # single parts
+```
+
+`tests/test_content.py` checks tour files, metadata and translations in plain Python (it also runs
+before every release build). The parts in `tests/qgis/` each run in their own offscreen QGIS with a
+throw-away profile, several at a time; the user profile is not touched:
+
+| Part | Checks |
+|---|---|
+| `tour_de`, `tour_en` | the complete tour, performing every task like a user – each must be detected |
+| `targets_de`, `targets_en` | the preferred target of every step, with the dialogs really open |
+| `watchers`, `engine`, `helpers` | task detection, flow control, helper buttons (also with raster layers, edit mode, …) |
+| `plugin` | loading/unloading, damaged settings and tour files, dock widget, `start_tour()` |
+
+`QGIS_BIN` selects another QGIS executable, e.g. to check a new version.
 
 ## Checking a QGIS version
 
@@ -115,11 +138,9 @@ The default is 1.3 times the QGIS font; adjustable at the bottom of the dock wid
 
 ## Open points
 
-- Verify objectNames/class names in the QGIS version in use (among others the CRS button,
-  `mOptionsListWidget` of the Data Source Manager, `ItemDock`/`mToolsToolbar` in the layout
-  window, `lstFields`/`lstValues`/`mTxtSql` in the filter dialog, `mFormatComboBox` in the
-  export dialog, `iface.actionLayerSaveAs()`) – elements that are not found are reported by
-  the dock widget, and the tour continues anyway
+- objectNames, class names and button labels are verified with QGIS 3.40 and 3.44 (German and English).
+  For other versions run `tests/run_tests.py targets_de targets_en`; elements that are not found
+  are reported by the dock widget, and the tour continues anyway
 
 ## License
 
