@@ -87,9 +87,31 @@ class Topic:
         return (self.title + " " + self.description).lower()
 
 
+def _typed(node, key, kind, where):
+    """``node[key]`` – a missing or null value gives an empty ``kind``, a wrong type an error."""
+    value = node.get(key)
+    if value is None:
+        return kind()
+    if not isinstance(value, kind):
+        raise ValueError("\"{}\" in {} must be of type {}".format(key, where, kind.__name__))
+    return value
+
+
+def _objects(node, key, where):
+    """List of JSON objects."""
+    values = _typed(node, key, list, where)
+    if not all(isinstance(v, dict) for v in values):
+        raise ValueError("\"{}\" in {} must contain only objects".format(key, where))
+    return values
+
+
 class TourContent:
+    """Raises KeyError, TypeError or ValueError if the tour file has a wrong structure."""
+
     def __init__(self, data, default_id="tour", language="de"):
-        meta = data.get("tour", {}) or {}
+        if not isinstance(data, dict):
+            raise ValueError("a tour file must contain a JSON object")
+        meta = _typed(data, "tour", dict, "the tour file")
         self.id = meta.get("id") or default_id
         # language of the loaded file (e.g. "de", "en") – helpers use it for the sample data
         self.language = language
@@ -97,29 +119,35 @@ class TourContent:
         self.welcome_title = meta.get("welcome_title") or "Welcome to QGIS!"
         self.order = int(meta.get("order", 50))
         self.requires_plugin = meta.get("requires_plugin") or ""
-        self.welcome = data.get("welcome", "")
-        self.finished = data.get("finished", "")
+        self.welcome = _typed(data, "welcome", str, "the tour file")
+        self.finished = _typed(data, "finished", str, "the tour file")
         self.topics = []
         self._steps = {}
-        for t in data.get("topics", []):
-            topic = Topic(id=t["id"], title=t["title"], description=t.get("description", ""))
-            for s in t.get("steps", []):
+        for t in _objects(data, "topics", "the tour file"):
+            topic = Topic(id=str(t["id"]), title=str(t["title"]))
+            where = "topic " + topic.id
+            topic.description = _typed(t, "description", str, where)
+            for s in _objects(t, "steps", where):
+                where = "step {}".format(s["id"])
                 step = Step(
-                    id=s["id"],
-                    title=s["title"],
-                    text=s.get("text", ""),
+                    id=str(s["id"]),
+                    title=str(s["title"]),
+                    text=_typed(s, "text", str, where),
                     topic_id=topic.id,
-                    targets=s.get("targets", []),
-                    task=s.get("task", ""),
-                    complete_on=s.get("complete_on"),
-                    helpers=s.get("helpers", []),
-                    keywords=s.get("keywords", []),
+                    targets=_objects(s, "targets", where),
+                    task=_typed(s, "task", str, where),
+                    complete_on=_typed(s, "complete_on", dict, where) or None,
+                    helpers=_typed(s, "helpers", list, where),
+                    keywords=[str(k) for k in _typed(s, "keywords", list, where)],
                 )
                 if step.id in self._steps:
                     log("Duplicate step ID in the tour content: {}".format(step.id), WARNING)
                 self._steps[step.id] = step
                 topic.steps.append(step)
-            self.topics.append(topic)
+            if topic.steps:
+                self.topics.append(topic)
+        if not self.topics:
+            raise ValueError("the tour has no steps")
 
     def all_steps(self):
         return [s for t in self.topics for s in t.steps]
@@ -168,10 +196,11 @@ def _plugin_available(name):
 
 
 def load_tours(plugin_dir):
-    """All tours from content/ – per tour the file in the QGIS UI language, else German.
+    """All tours from content/ – per tour the file in the QGIS UI language, else English.
 
     The language is the same one the UI strings use (see translate.language()). If the file
-    in that language cannot be loaded, the German file is tried before the tour is skipped.
+    in that language cannot be loaded, the English file is tried. A tour that
+    exists only in German is still offered to everybody rather than hidden.
     """
     content_dir = os.path.join(plugin_dir, "content")
     lang = language()
@@ -183,8 +212,9 @@ def load_tours(plugin_dir):
     tours = []
     for base, variants in files.items():
         tour = None
-        # user language first; if that file is missing or broken, fall back to German
-        for candidate in dict.fromkeys([lang, "de"]):
+        # user language first; if that file is missing or broken, fall back to English
+        # (German comes last, for tours without an English file)
+        for candidate in dict.fromkeys([lang, "en", "de"]):
             path = variants.get(candidate)
             if path is None:
                 continue
@@ -201,7 +231,14 @@ def load_tours(plugin_dir):
     if not tours:
         raise FileNotFoundError("No tour content found in {}".format(content_dir))
     tours.sort(key=lambda t: (t.order, t.title.lower()))
-    return tours
+    unique = {}
+    for tour in tours:
+        if tour.id in unique:  # the tour selection and start_tour() need unique IDs
+            log("Tour “{}” skipped: the ID '{}' is already used by “{}”".format(
+                tour.title, tour.id, unique[tour.id].title), WARNING)
+        else:
+            unique[tour.id] = tour
+    return list(unique.values())
 
 
 def load_content(plugin_dir):

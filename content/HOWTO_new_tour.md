@@ -15,9 +15,9 @@ Other file names (including this `.md` file) are ignored.
 
 Per tour the plugin loads the file in the QGIS user interface language (the QGIS language override
 in *Settings → Options → General*, otherwise the system language). If that file does not exist or
-cannot be loaded, it falls back to `_de`. A tour without a `_de` file and without a file in the user
-language is skipped. So always provide the `_de` file, or a file for every language you
-want to support.
+cannot be loaded, it falls back to `_en`. Only if there is no `_en` file either, `_de` is used, so
+that a tour written only in German is not hidden. So always provide the `_en` file, plus a file for
+every other language you want to support.
 
 Files are read once when the plugin starts. Restart QGIS (or reload the plugin) after
 adding or changing a file.
@@ -116,6 +116,7 @@ Optional keys for every target:
 - `"window": "<Qt class or objectName>"` – search only in that window or dialog. If it is not
   open, the target counts as not found and the next alternative is used.
 - `"in_dock": "<objectName>"` – search only inside that panel.
+- `"scroll_to": true` (type `item`) – scroll the list to the entry, once per step.
 - `"ensure_visible": false` – do not show a hidden panel or toolbar automatically.
 
 Texts are matched exactly first, then as a substring, ignoring case and `&`.
@@ -134,9 +135,9 @@ List several spellings in `texts` and `titles` to support several QGIS languages
 | `selection_changed` | the feature selection changes |
 | `editing_toggled` | editing is toggled; optional `"state": true/false` |
 | `project_saved` | the project is saved |
-| `dock_shown` | the panel `{"name": "…"}` is shown |
+| `dock_shown` | the panel `{"name": "…"}` is shown (at once if already open) |
 | `layout_opened` | a print layout window opens |
-| `window_opened` / `window_closed` | `{"window": "…"}` opens / closes |
+| `window_opened` / `window_closed` | `{"window": "…"}` opens (at once if already open) / closes |
 | `item_selected` | an entry is selected (`window`/`in_dock`, `texts`) |
 | `text_entered` | text is typed into an input field (`window`/`in_dock`, `texts`) |
 | `button_checked` | a toggle button is switched (`in_dock`, `texts`, `state`) |
@@ -169,7 +170,7 @@ loaded tour file (e.g. `de`, `en`).
 `load_sample_points` creates the sample layer in the tour language: German tour → `Beispielstädte (Tour)`
 with the fields `name`, `einwohner`, `typ`; English tour → `Sample cities (Tour)` with `name`,
 `population`, `type`. Use these names in texts and targets of the matching language. For another
-language add an entry to `_SAMPLE_TEXT` in `helpers.py` (otherwise the German names are used).
+language add an entry to `_SAMPLE_TEXT` in `helpers.py` (otherwise the English names are used).
 
 ### Calling another plugin
 
@@ -215,8 +216,11 @@ invalid keys).
 
 ## 6. Checklist
 
-1. The file name matches `<tourname>_<language>.json` and the JSON is valid.
-2. All `id` values are unique.
+1. The file name matches `<tourname>_<language>.json` and the JSON is valid. A file with a wrong
+   structure is skipped; the reason is in the QGIS log. `python3 tests/run_tests.py content`
+   checks all files without QGIS.
+2. All `id` values are unique, also the tour `id` across all tours (a second tour with the same
+   `id` is skipped).
 3. Every target has a fallback if the element may be hidden or in a dialog.
 4. Technical names (objectNames, class names) match your QGIS version. Elements that are
    not found are reported in the dock; the tour continues anyway.

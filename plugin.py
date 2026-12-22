@@ -41,7 +41,13 @@ class GuidedTourPlugin:
         self.tours = load_tours(self.plugin_dir)
         last = get_value("current_tour", "")
         self.content = next((t for t in self.tours if t.id == last), self.tours[0])
+        try:
+            self._create_gui()
+        except Exception:
+            self.unload()  # QGIS does not unload a plugin whose start failed: leave no menu entries behind
+            raise
 
+    def _create_gui(self):
         icon = QIcon(os.path.join(self.plugin_dir, "icons", "icon.svg"))
         self.action = QAction(icon, tr("Guided Tour through QGIS"), self.iface.mainWindow())
         self.action.setCheckable(True)
@@ -85,9 +91,12 @@ class GuidedTourPlugin:
             plugins["guided_tour"].start_tour("my_plugin")
 
         The tour starts at the first open step (or at topic ``topic_id``).
-        Returns False if the tour does not exist.
+        Returns False if the tour or the topic does not exist.
         """
-        if self.dock is None or not self.dock.select_tour(tour_id):
+        tour = next((t for t in self.tours if t.id == tour_id), None)
+        if self.dock is None or tour is None or (topic_id and tour.topic(topic_id) is None):
+            return False
+        if not self.dock.select_tour(tour_id):
             return False
         self.action.setChecked(True)
         self._toggle_dock(True)
@@ -142,3 +151,4 @@ class GuidedTourPlugin:
                     self._help_menu.removeAction(self._help_separator)
             self.action.deleteLater()
         self.engine = self.dock = self.action = None
+        self._help_menu = self._help_separator = None

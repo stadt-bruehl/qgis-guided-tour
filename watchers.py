@@ -14,9 +14,10 @@ Supported ``complete_on`` types:
 * ``editing_toggled``   – editing mode toggled; optional {"state": true/false}
 * ``project_saved``     – project saved
 * ``dock_shown``        – {"name": "LayerStyling"} panel shown (also panels of
-                          plugins that are only created later)
+                          plugins that are only created later); done at once if already open
 * ``layout_opened``     – a print layout window was opened
-* ``window_opened``     – {"window": "QgsDataSourceManagerDialog"} window/dialog is open
+* ``window_opened``     – {"window": "QgsDataSourceManagerDialog"} window/dialog is open;
+                          done at once if already open
 * ``window_closed``     – {"window": …} window was open and has been closed
 * ``item_selected``     – {"window"/"in_dock": …, "texts": [...]} entry selected in list/tree;
                           without ``texts``: any other entry selected
@@ -36,7 +37,8 @@ Windows, entries, texts, buttons, menus and layer states are polled every 400 ms
 no global signal for "window opened" or "entry selected in a foreign dialog".
 """
 
-from qgis.core import QgsProject
+from qgis.core import QgsProject, QgsVectorLayer
+from qgis.PyQt import sip
 from qgis.PyQt.QtCore import QTimer
 from qgis.PyQt.QtWidgets import (
     QAbstractButton,
@@ -52,24 +54,39 @@ from .compat import WARNING, log
 from .targets import class_names, match_text
 
 
+def _key(widget):
+    """Identity of a Qt widget between two polls. id() is not usable: the Python wrapper of a
+    widget created by QGIS is short-lived, so its id changes or is reused for another widget."""
+    return sip.unwrapinstance(widget)
+
+
 class CompletionWatcher:
+    """Watches one task at a time.
+
+    ``already_done`` is True after ``start`` if the wanted state existed before (the panel or
+    window was open already): the task is fulfilled, although nothing will be detected any more."""
+
     def __init__(self, iface, resolver):
         self.iface = iface
         self.resolver = resolver
         self._connections = []
         self._callback = None
+        self._on_error = None
         self._fired = False
+        self.already_done = False
         self._poll = QTimer()
         self._poll.setInterval(400)
         self._poll.timeout.connect(self._on_poll)
         self._predicate = None
 
-    def start(self, spec, callback):
-        """Start watching; returns False if the task cannot be detected."""
+    def start(self, spec, callback, on_error=None):
+        """Start watching; returns False if the task cannot be detected. ``on_error`` is called
+        if the detection has to be given up later."""
         self.stop()
         if not spec:
             return False
         self._callback = callback
+        self._on_error = on_error
         self._fired = False
         handler = getattr(self, "_w_" + str(spec.get("type")), None)
         if handler is None:
@@ -93,6 +110,8 @@ class CompletionWatcher:
                 pass
         self._connections = []
         self._callback = None
+        self._on_error = None
+        self.already_done = False
 
     # ------------------------------------------------------------ internal
     def _connect(self, signal, slot):
@@ -116,6 +135,13 @@ class CompletionWatcher:
             done = self._predicate()
         except RuntimeError:  # widget has been deleted meanwhile
             done = False
+        except Exception as e:  # e.g. another QGIS version: give up once instead of failing on every poll
+            log("Task detection stopped: {!r}".format(e), WARNING)
+            on_error = self._on_error
+            self.stop()
+            if on_error is not None:
+                on_error()
+            return
         if done:
             self._poll.stop()
             self._fire()
@@ -180,6 +206,8 @@ class CompletionWatcher:
         name = spec.get("name", "")
         dock = self.resolver.find_by_name(QDockWidget, name)
         if dock is not None:
+            self.already_done = dock.isVisible()
+
             def check(visible):
                 if visible:
                     self._fire()
@@ -198,6 +226,9 @@ class CompletionWatcher:
         self._connect(self.iface.layoutDesignerOpened, self._fire)
 
     def _w_window_opened(self, spec):
+        if self.resolver.find_window(spec.get("window")) is not None:
+            self.already_done = True
+            return
         self._start_polling(lambda: self.resolver.find_window(spec.get("window")) is not None)
 
     def _w_window_closed(self, spec):
@@ -219,7 +250,7 @@ class CompletionWatcher:
         result = {}
         for view in root.findChildren(QAbstractItemView):
             if view.isVisible():
-                result[id(view)] = view.currentIndex()
+                result[_key(view)] = view.currentIndex()
         return result
 
     def _w_item_selected(self, spec):
@@ -269,15 +300,15 @@ class CompletionWatcher:
             return [] if root is None else [e for e in root.findChildren(QLineEdit) if e.isVisible()]
 
         # Same baseline rule as item_selected: only a change into "matches" counts.
-        seen = {id(e): matches(e) for e in visible_edits()}
+        seen = {_key(e): matches(e) for e in visible_edits()}
 
         def check():
             fired = False
             for edit in visible_edits():
                 now = matches(edit)
-                if now and id(edit) in seen and not seen[id(edit)]:
+                if now and _key(edit) in seen and not seen[_key(edit)]:
                     fired = True
-                seen[id(edit)] = now
+                seen[_key(edit)] = now
             return fired
 
         self._start_polling(check)
@@ -298,14 +329,14 @@ class CompletionWatcher:
                     found.append(btn)
             return found
 
-        start = {id(b): b.isChecked() for b in buttons()}  # fire only on a change into the wanted state
+        start = {_key(b): b.isChecked() for b in buttons()}  # fire only on a change into the wanted state
 
         def check():
             for btn in buttons():
                 state = btn.isChecked()
-                if state == wanted and start.get(id(btn), not wanted) != wanted:
+                if state == wanted and start.get(_key(btn), not wanted) != wanted:
                     return True
-                start[id(btn)] = state
+                start[_key(btn)] = state
             return False
 
         self._start_polling(check)
@@ -361,7 +392,8 @@ class CompletionWatcher:
     # ------------------------------------------------------------ layer states
     @staticmethod
     def _vector_layers():
-        return [lyr for lyr in QgsProject.instance().mapLayers().values() if hasattr(lyr, "subsetString")]
+        # not by hasattr(lyr, "subsetString"): raster and point cloud layers have it as well
+        return [lyr for lyr in QgsProject.instance().mapLayers().values() if isinstance(lyr, QgsVectorLayer)]
 
     def _poll_layer_state(self, getter, wanted=True):
         """Fire as soon as a layer switches into the wanted state (layers added later only set a baseline)."""
